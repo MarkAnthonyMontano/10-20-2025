@@ -1,4 +1,5 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from "axios";
 import { Box, Container, } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
@@ -7,6 +8,32 @@ import { useLocation } from "react-router-dom";
 
 
 const StudentOfficeOfTheRegistrar = () => {
+    const settings = useContext(SettingsContext);
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+    const [companyName, setCompanyName] = useState("");
+
+    useEffect(() => {
+        if (settings) {
+            // ✅ load dynamic logo
+            if (settings.logo_url) {
+                setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+            } else {
+                setFetchedLogo(EaristLogo);
+            }
+
+            // ✅ load dynamic name + address
+            if (settings.company_name) setCompanyName(settings.company_name);
+            if (settings.campus_address) setCampusAddress(settings.campus_address);
+        }
+    }, [settings]);
+
+    const words = companyName.trim().split(" ");
+    const middleIndex = Math.ceil(words.length / 2);
+    const firstLine = words.slice(0, middleIndex).join(" ");
+    const secondLine = words.slice(middleIndex).join(" ");
+
+
+
     const [userID, setUserID] = useState("");
     const [user, setUser] = useState("");
     const [userRole, setUserRole] = useState("");
@@ -233,7 +260,6 @@ const StudentOfficeOfTheRegistrar = () => {
     });
 
 
-
     return (
         <Box sx={{ height: 'calc(95vh - 80px)', overflowY: 'auto', paddingRight: 1, backgroundColor: 'transparent' }}>
             <Container>
@@ -282,7 +308,7 @@ const StudentOfficeOfTheRegistrar = () => {
                                 fontFamily: "Times New Roman",
                                 boxSizing: "border-box",
 
-                                padding: "10px 0", // reduced horizontal padding
+                                padding: "5px", // reduced horizontal padding
                                 fontSize: "12px",
 
 
@@ -298,9 +324,17 @@ const StudentOfficeOfTheRegistrar = () => {
                                 {/* Logo */}
                                 <div style={{ flexShrink: 0, marginRight: "20px" }}>
                                     <img
-                                        src={EaristLogo}
-                                        alt="Earist Logo"
-                                        style={{ width: "120px", height: "120px", objectFit: "contain", marginLeft: "10px", marginTop: "-25px" }}
+                                        src={fetchedLogo}
+                                        alt="School Logo"
+                                        style={{
+                                            width: "120px",
+                                            height: "120px",
+                                            objectFit: "cover",
+                                            marginLeft: "10px",
+                                            marginTop: "-25px",
+                                            borderRadius: "50%", // ✅ Perfect circle
+
+                                        }}
                                     />
                                 </div>
 
@@ -318,11 +352,30 @@ const StudentOfficeOfTheRegistrar = () => {
                                     letterSpacing: '1px',
                                 }}>
                                     <div style={{ marginLeft: "-155px", fontFamily: "Arial", fontsize: "14px", }}>Republic of the Philippines</div>
-                                    <div style={{ marginLeft: "-155px", fontFamily: "Arial", fontWeight: "bold", fontsize: "12px", letterSpacing: '2px' }}>EULOGIO "AMANG" RODRIGUEZ</div>
-                                    <div style={{ marginLeft: "-155px", fontFamily: "Arial", fontWeight: "bold", fontsize: "12px", letterSpacing: '2px' }}>INSTITUTE OF SCIENCE AND TECHNOLOGY
-
-
+                                    <div
+                                        style={{
+                                            marginLeft: "-155px",
+                                            fontFamily: "Times new roman",
+                                            fontWeight: "bold",
+                                            fontSize: "16px",
+                                            letterSpacing: "2px",
+                                        }}
+                                    >
+                                        {firstLine}
                                     </div>
+                                    {secondLine && (
+                                        <div
+                                            style={{
+                                                marginLeft: "-155px",
+                                                fontFamily: "Times new roman",
+                                                fontWeight: "bold",
+                                                fontSize: "16px",
+                                                letterSpacing: "2px",
+                                            }}
+                                        >
+                                            {secondLine}
+                                        </div>
+                                    )}
                                     {campusAddress && (
                                         <div style={{ fontSize: "12px", fontFamily: "Arial", marginLeft: "-155px" }}>
                                             {campusAddress}
@@ -331,7 +384,7 @@ const StudentOfficeOfTheRegistrar = () => {
                                     <br />
 
                                     <div style={{
-                                        fontSize: "16px",
+                                        fontSize: "15px",
                                         fontFamily: "Arial",
                                         fontWeight: "bold",
                                         marginBottom: "5px",
@@ -357,7 +410,7 @@ const StudentOfficeOfTheRegistrar = () => {
                             borderCollapse: "collapse",
                             fontFamily: "Arial, Helvetica, sans-serif",
                             width: "8in",
-                            marginTop: "-25px",
+                            marginTop: "-50px",
                             margin: "0 auto",
                             textAlign: "center",
                             tableLayout: "fixed",
@@ -374,7 +427,8 @@ const StudentOfficeOfTheRegistrar = () => {
                                         fontFamily: "Times New Roman",
                                         fontSize: "14px",
                                         paddingTop: "5px",  // you can reduce this if needed
-                                        marginTop: 0,
+                                        marginTop: -5,
+
                                         textAlign: "left",
 
                                     }}
@@ -390,7 +444,7 @@ const StudentOfficeOfTheRegistrar = () => {
                                         fontFamily: "Times New Roman",
                                         fontSize: "14px",
                                         paddingTop: "5px",  // you can reduce this if needed
-                                        marginTop: 0,
+                                        marginTop: -5,
                                         textAlign: "right",
 
                                     }}
@@ -554,6 +608,7 @@ const StudentOfficeOfTheRegistrar = () => {
                                             ({person.classifiedAs?.includes("Old") ? "✓" : " "}) Old
                                         </span>
                                         <span>Application Date</span>
+
                                     </div>
                                 </td>
 
@@ -563,15 +618,20 @@ const StudentOfficeOfTheRegistrar = () => {
                                     style={{
                                         fontFamily: "Times New Roman",
                                         fontSize: "12px",
-                                        paddingTop: "5px",  // you can reduce this if needed
+                                        paddingTop: "5px",
                                         marginTop: 0,
-                                        textAlign: "right",
-                                        border: "1px solid black"
-
-
+                                        textAlign: "center",
+                                        border: "1px solid black",
                                     }}
                                 >
-
+                                    {person.created_at
+                                        ? new Date(person.created_at).toLocaleDateString("en-US", {
+                                            month: "short",   // ✅ “Oct”
+                                            day: "2-digit",   // ✅ “18”
+                                            year: "numeric",  // ✅ “2025”
+                                            timeZone: "Asia/Manila", // ✅ force PH time
+                                        })
+                                        : ""}
                                 </td>
 
                             </tr>

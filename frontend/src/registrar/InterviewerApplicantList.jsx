@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from "axios";
 import {
   Box,
@@ -29,6 +30,31 @@ import AssignmentTurnedInIcon from "@mui/icons-material/AssignmentTurnedIn";
 
 
 const InterviewerApplicantList = () => {
+  const settings = useContext(SettingsContext);
+  const [fetchedLogo, setFetchedLogo] = useState(null);
+  const [companyName, setCompanyName] = useState("");
+
+  useEffect(() => {
+    if (settings) {
+      // ✅ load dynamic logo
+      if (settings.logo_url) {
+        setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+      } else {
+        setFetchedLogo(EaristLogo);
+      }
+
+      // ✅ load dynamic name + address
+      if (settings.company_name) setCompanyName(settings.company_name);
+      if (settings.campus_address) setCampusAddress(settings.campus_address);
+    }
+  }, [settings]);
+
+  const words = companyName.trim().split(" ");
+  const middle = Math.ceil(words.length / 2);
+  const firstLine = words.slice(0, middle).join(" ");
+  const secondLine = words.slice(middle).join(" ");
+
+
 
   const tabs = [
     { label: "Admission Process For College", to: "/applicant_list", icon: <SchoolIcon fontSize="large" /> },
@@ -99,142 +125,168 @@ const InterviewerApplicantList = () => {
   const printDiv = () => {
     const newWin = window.open("", "Print-Window");
     newWin.document.open();
-    newWin.document.write(`
-      <html>
-        <head>
-          <title>Interviewer Applicant List</title>
-          <style>
-            @page { size: A4; margin: 10mm; }
-            body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-            .print-container {
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              text-align: center;
-            }
-            .print-header {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              position: relative;
-              width: 100%;
-            }
-            .print-header img {
-              position: absolute;
-              left: 0;
-              margin-left: 10px;
-              width: 120px;
-              height: 120px;
-            }
-            table {
-              border-collapse: collapse;
-              width: 100%;
-              margin-top: 20px;
-            }
-          th, td {
-  border: 2px solid maroon;
-  padding: 6px;
-  font-size: 12px;
-  text-align: left;   /* default for data */
-}
-th {
-  text-align: center; /* center header text */
-  background-color: #800000;
-  color: white;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
 
-          </style>
-        </head>
-        <body onload="window.print(); setTimeout(() => window.close(), 100);">
-          <div class="print-container">
-            <!-- Header -->
-            <div class="print-header">
-              <img src="${EaristLogo}" alt="Earist Logo" />
-              <div>
-                <div>Republic of the Philippines</div>
-                <b style="letter-spacing: 1px; font-size: 20px;">
-                  Eulogio "Amang" Rodriguez
+    // ✅ Dynamically load logo and company info
+    const logoSrc = fetchedLogo || EaristLogo;
+    const name = companyName?.trim() || "No Company Name Available";
+    const campus = settings?.campus_address || "Nagtahan St. Sampaloc - Manila";
+
+    // ✅ Automatically split company name into two balanced lines
+    const words = name.split(" ");
+    const middleIndex = Math.ceil(words.length / 2);
+    const firstLine = words.slice(0, middleIndex).join(" ");
+    const secondLine = words.slice(middleIndex).join(" ");
+
+    const htmlContent = `
+    <html>
+      <head>
+        <title>Interviewer Applicant List</title>
+        <style>
+          @page { size: A4; margin: 10mm; }
+          body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+          .print-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+          }
+          .print-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+          }
+          .print-header img {
+            position: absolute;
+            left: 0;
+            margin-left: 10px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid black;
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+          }
+          th, td {
+            border: 2px solid maroon;
+            padding: 6px;
+            font-size: 12px;
+            text-align: left;
+          }
+          th {
+            text-align: center;
+            background-color: #800000;
+            color: white;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+        </style>
+      </head>
+      <body onload="window.print(); setTimeout(() => window.close(), 100);">
+        <div class="print-container">
+          <!-- ✅ HEADER -->
+          <div class="print-header">
+            <img src="${logoSrc}" alt="School Logo" />
+            <div>
+              <div>Republic of the Philippines</div>
+
+              <!-- ✅ Dynamic company name split into 2 lines -->
+              <b style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                ${firstLine}
+              </b>
+              ${secondLine
+        ? `<div style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                       <b>${secondLine}</b>
+                     </div>`
+        : ""
+      }
+
+              <!-- ✅ Dynamic campus address -->
+              <div style="font-size: 12px;">${campus}</div>
+
+              <div style="margin-top: 25px;">
+                <b style="font-size: 22px; letter-spacing: 1px;">
+                  Interviewer Applicant List
                 </b>
-                <div style="letter-spacing: 1px; font-size: 20px;">
-                  <b>Institute of Science and Technology</b>
-                </div>
-                <div>Nagtahan St. Sampaloc - Manila Campus</div>
-                <div> Poblacion 5, Congressional Road, General <br/> Mariano Alvarez - Cavite Campus</div>
-                <div style="margin-top: 25px;">
-                  <b style="font-size: 22px; letter-spacing: 1px;">
-                    Interviewer Applicant List
-                  </b>
-                </div>
               </div>
             </div>
-
-         <!-- Proctor Info -->
-<div style="margin-top: 20px; width: 100%; display: flex; flex-direction: column; gap: 8px;">
-
-  <!-- Row 1 -->
-  <div style="display: flex; justify-content: space-between; width: 100%;">
-    <span><b>Interviewer:</b> ${proctor?.interviewer || "N/A"}</span>
-    <span><b>Building:</b> ${proctor?.building_description || "N/A"}</span>
-  </div>
-
-  <!-- Row 2 -->
-  <div style="display: flex; justify-content: space-between; width: 100%;">
-    <span><b>Room:</b> ${proctor?.room_description || "N/A"}</span>
-    <span><b>Schedule:</b> 
-      ${proctor?.day_description || ""} | 
-      ${proctor?.start_time
-        ? new Date(`1970-01-01T${proctor.start_time}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })
-        : ""} 
-      - 
-      ${proctor?.end_time
-        ? new Date(`1970-01-01T${proctor.end_time}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })
-        : ""}
-    </span>
-  </div>
-
-</div>
-
-            <!-- Table -->
-           <table>
-  <thead>
-    <tr>
-      <th>#</th>
-      <th>Applicant #</th>
-      <th>Applicant Name</th>
-      <th>Program</th>
-    </tr>
-  </thead>
-  <tbody>
-    ${applicants
-        .map(
-          (a, index) => `
-      <tr>
-        <td>${index + 1}</td>
-        <td>${a.applicant_number}</td>
-        <td>${a.last_name}, ${a.first_name} ${a.middle_name || ""}</td>
-      <td>${curriculumOptions.find(
-            (item) => item.curriculum_id?.toString() === a.program?.toString()
-          )?.program_code ?? "N/A"
-            }</td>
-
-      </tr>
-    `
-        )
-        .join("")}
-    <tr>
-      <td colspan="4" style="text-align:right; font-weight:bold;">
-        Total Applicants: ${applicants.length}
-      </td>
-    </tr>
-  </tbody>
-</table>
-
           </div>
-        </body>
-      </html>
-    `);
+
+          <!-- ✅ INTERVIEWER INFO -->
+          <div style="margin-top: 20px; width: 100%; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <span><b>Interviewer:</b> ${proctor?.interviewer || "N/A"}</span>
+              <span><b>Building:</b> ${proctor?.building_description || "N/A"}</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <span><b>Room:</b> ${proctor?.room_description || "N/A"}</span>
+              <span><b>Schedule:</b>
+                ${proctor?.day_description || ""} |
+                ${proctor?.start_time
+        ? new Date("1970-01-01T" + proctor.start_time).toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        })
+        : ""
+      } -
+                ${proctor?.end_time
+        ? new Date("1970-01-01T" + proctor.end_time).toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        })
+        : ""
+      }
+              </span>
+            </div>
+          </div>
+
+          <!-- ✅ TABLE -->
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Applicant #</th>
+                <th>Applicant Name</th>
+                <th>Program</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${applicants
+        .map((a, index) => {
+          const program =
+            curriculumOptions.find(
+              (item) => item.curriculum_id?.toString() === a.program?.toString()
+            )?.program_code ?? "N/A";
+          return `
+                    <tr>
+                      <td>${index + 1}</td>
+                      <td>${a.applicant_number}</td>
+                      <td>${a.last_name}, ${a.first_name} ${a.middle_name || ""}</td>
+                      <td>${program}</td>
+                    </tr>`;
+        })
+        .join("")}
+              <tr>
+                <td colspan="4" style="text-align:right; font-weight:bold;">
+                  Total Applicants: ${applicants.length}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </body>
+    </html>
+  `;
+
+    newWin.document.write(htmlContent);
     newWin.document.close();
   };
 

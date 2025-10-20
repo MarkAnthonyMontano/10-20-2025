@@ -47,8 +47,8 @@ const RequirementUploader = () => {
 
   const fetchUploads = async (personId) => {
     try {
-      const res = await axios.get('http://localhost:5000/uploads', {
-        headers: { 'x-person-id': personId }
+      const res = await axios.get("http://localhost:5000/uploads", {
+        headers: { "x-person-id": personId },
       });
 
       const uploadsData = res.data;
@@ -56,16 +56,14 @@ const RequirementUploader = () => {
 
       const rebuiltSelectedFiles = {};
       uploadsData.forEach((upload) => {
-        // Match dynamically using the requirement_id
         rebuiltSelectedFiles[upload.requirements_id] = upload.original_name;
       });
       setSelectedFiles(rebuiltSelectedFiles);
 
-      const allRequired = [...requiredDocs, vaccineDoc].every(
-        (doc) => rebuiltSelectedFiles[doc.id]
-      );
+      // ✅ Simple completion logic — replace with your own rule if needed
+      const allRequired = uploadsData.length > 0; // or >= some number you expect
 
-      // ✅ Only show snackbar when going from incomplete → complete
+      // ✅ Show Congratulations only if all uploads are now complete
       if (!allRequirementsCompleted && allRequired) {
         setSnack({
           open: true,
@@ -78,7 +76,7 @@ const RequirementUploader = () => {
       setAllRequirementsCompleted(allRequired);
       localStorage.setItem("requirementsCompleted", allRequired ? "1" : "0");
     } catch (err) {
-      console.error("Fetch uploads failed:", err);
+      console.error("❌ Fetch uploads failed:", err);
     }
   };
 

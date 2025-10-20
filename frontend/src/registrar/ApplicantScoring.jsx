@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from 'axios';
 import {
     Box,
@@ -38,6 +39,30 @@ import _ from "lodash";
 
 
 const ApplicantScoring = () => {
+    const settings = useContext(SettingsContext);
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+    const [companyName, setCompanyName] = useState("");
+
+    useEffect(() => {
+        if (settings) {
+            // ✅ load dynamic logo
+            if (settings.logo_url) {
+                setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+            } else {
+                setFetchedLogo(EaristLogo);
+            }
+
+            // ✅ load dynamic name + address
+            if (settings.company_name) setCompanyName(settings.company_name);
+            if (settings.campus_address) setCampusAddress(settings.campus_address);
+        }
+    }, [settings]);
+
+    const words = companyName.trim().split(" ");
+    const middle = Math.ceil(words.length / 2);
+    const firstLine = words.slice(0, middle).join(" ");
+    const secondLine = words.slice(middle).join(" ");
+
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const queryPersonId = (queryParams.get("person_id") || "").trim();
@@ -425,98 +450,116 @@ const ApplicantScoring = () => {
 
 
     const printDiv = () => {
-        // Pick address based on selected campus
+        // ✅ Determine dynamic campus address
         let campusAddress = "";
         if (person?.campus === "0") {
-            campusAddress = "Nagtahan St. Sampaloc, Manila";
+            campusAddress = settings?.campus_address || "Manila Campus";
         } else if (person?.campus === "1") {
-            campusAddress = "Blk. 3 Lot 2, 5 Congressional Rd, General Mariano Alvarez";
+            campusAddress = settings?.campus_address || "Cavite Campus";
         }
 
+        // ✅ Dynamic logo and company name
+        const logoSrc = fetchedLogo || EaristLogo;
+        const name = companyName?.trim() || ""; // No hardcoded fallback
+
+        // ✅ Split company name into two balanced lines
+        const words = name.split(" ");
+        const middleIndex = Math.ceil(words.length / 2);
+        const firstLine = words.slice(0, middleIndex).join(" ");
+        const secondLine = words.slice(middleIndex).join(" ");
+
+        // ✅ Generate printable HTML
         const newWin = window.open("", "Print-Window");
         newWin.document.open();
         newWin.document.write(`
-      <html>
-        <head>
-          <title></title>
-          <style>
-            @page {
-              size: A4;
-              margin: 10mm;
+    <html>
+      <head>
+        <title>Entrance Examination Scores</title>
+        <style>
+          @page { size: A4; margin: 10mm; }
+          body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+          .print-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+          }
+          .print-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+          }
+          .print-header img {
+            position: absolute;
+            left: 0;
+            margin-left: 10px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+       
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+          }
+          th, td {
+            border: 0.5px solid black;
+            padding: 4px 6px;
+            font-size: 12px;
+            text-align: center;
+          }
+          th {
+            background-color: #800000;
+            color: white;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+        </style>
+      </head>
+      <body onload="window.print(); setTimeout(() => window.close(), 100);">
+        <div class="print-container">
+        
+          <!-- ✅ HEADER -->
+          <div class="print-header">
+            <img src="${logoSrc}" alt="School Logo" />
+            <div>
+              <div>Republic of the Philippines</div>
+
+              <!-- ✅ Dynamic Company Name (Two Lines) -->
+              ${name
+                ? `
+                    <b style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                      ${firstLine}
+                    </b>
+                    ${secondLine
+                    ? `<div style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                             <b>${secondLine}</b>
+                           </div>`
+                    : ""
+                }
+                  `
+                : ""
             }
-            body {
-              font-family: Arial, sans-serif;
-              margin: 0;
-              padding: 0;
-            }
-            .print-container {
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              text-align: center;
-            }
-            .print-header {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              position: relative;
-              width: 100%;
-            }
-            .print-header img {
-              position: absolute;
-              left: 0;
-              margin-left: 10px;
-              width: 120px;
-              height: 120px;
-            }
-            table {
-              border-collapse: collapse;
-              width: 100%;
-              margin-top: 20px;
-            }
-            th, td {
-              border: 0.5px solid black;
-              padding: 4px 6px;
-              font-size: 12px;
-              text-align: center;
-            }
-            th {
-              background-color: #800000;
-              color: white;
-              -webkit-print-color-adjust: exact;
-              print-color-adjust: exact;
-            }
-          </style>
-        </head>
-        <body onload="window.print(); setTimeout(() => window.close(), 100);">
-          <div class="print-container">
-  
-            <!-- Header -->
-            <div class="print-header">
-              <img src="${EaristLogo}" alt="Earist Logo" 
-                   style="width: 125px; height: 125px;" />
-              <div>
-                <div>Republic of the Philippines</div>
-                <b style="letter-spacing: 1px; font-size: 20px;">
-                  Eulogio "Amang" Rodriguez
-                </b>
-                <div style="letter-spacing: 1px; font-size: 20px;">
-                  <b>Institute of Science and Technology</b>
-                </div>
-                <div>${campusAddress}</div>
-                <div style="margin-top: 30px;">
-                  <b style="font-size: 24px; letter-spacing: 1px;">
-                    Entrance Examination Scores
-                  </b>
-                </div>
+
+              <!-- ✅ Dynamic Campus Address -->
+              <div style="font-size: 12px;">${campusAddress}</div>
+
+              <div style="margin-top: 30px;">
+                <b style="font-size: 24px; letter-spacing: 1px;">Entrance Examination Scores</b>
               </div>
             </div>
-          <!-- Table -->
+          </div>
+
+          <!-- ✅ TABLE -->
           <table>
             <thead>
               <tr>
                 <th style="width:10%">Applicant ID</th>
-              <th class="name-col">Applicant Name</th>
+                <th class="name-col">Applicant Name</th>
                 <th style="width:15%">Program</th>
                 <th style="width:7%">English</th>
                 <th style="width:7%">Science</th>
@@ -527,41 +570,44 @@ const ApplicantScoring = () => {
               </tr>
             </thead>
             <tbody>
-              ${filteredPersons.map(person => {
-            const english = Number(person.english) || 0;
-            const science = Number(person.science) || 0;
-            const filipino = Number(person.filipino) || 0;
-            const math = Number(person.math) || 0;
-            const abstract = Number(person.abstract) || 0;
-            const computedFinalRating = (english + science + filipino + math + abstract) / 5;
+              ${filteredPersons
+                .map((person) => {
+                    const english = Number(person.english) || 0;
+                    const science = Number(person.science) || 0;
+                    const filipino = Number(person.filipino) || 0;
+                    const math = Number(person.math) || 0;
+                    const abstract = Number(person.abstract) || 0;
+                    const computedFinalRating = (english + science + filipino + math + abstract) / 5;
 
-
-            return `
-                  <tr>
-                    <td>${person.applicant_number ?? "N/A"}</td>
-                    <td class="name-col">${person.last_name}, ${person.first_name} ${person.middle_name ?? ""} ${person.extension ?? ""}</td>
-                    <td>${curriculumOptions.find(
-                item => item.curriculum_id?.toString() === person.program?.toString()
-            )?.program_code ?? "N/A"
-                }</td>
-                    <td>${english}</td>
-                    <td>${science}</td>
-                    <td>${filipino}</td>
-                    <td>${math}</td>
-                    <td>${abstract}</td>
-                    <td>${computedFinalRating}</td>
-                  </tr>
-                `;
-        }).join("")}
+                    return `
+                    <tr>
+                      <td>${person.applicant_number ?? "N/A"}</td>
+                      <td class="name-col">${person.last_name}, ${person.first_name} ${person.middle_name ?? ""} ${person.extension ?? ""}</td>
+                      <td>${curriculumOptions.find(
+                        (item) =>
+                            item.curriculum_id?.toString() ===
+                            person.program?.toString()
+                    )?.program_code ?? "N/A"
+                        }</td>
+                      <td>${english}</td>
+                      <td>${science}</td>
+                      <td>${filipino}</td>
+                      <td>${math}</td>
+                      <td>${abstract}</td>
+                      <td>${computedFinalRating.toFixed(2)}</td>
+                    </tr>
+                  `;
+                })
+                .join("")}
             </tbody>
           </table>
-
         </div>
       </body>
     </html>
   `);
         newWin.document.close();
     };
+
 
 
     const [file, setFile] = useState(null);

@@ -76,14 +76,40 @@ const Dashboard4 = (props) => {
 
 
   // Do not alter
-  const handleUpdate = async (updatedPerson) => {
-    try {
-      await axios.put(`http://localhost:5000/api/person/${userID}`, updatedPerson);
-      console.log("Auto-saved");
-    } catch (error) {
-      console.error("Auto-save failed:", error);
+const handleUpdate = async (updatedPerson) => {
+  try {
+    // ✅ Step 1: Validate that updatedPerson is not empty or undefined
+    if (!updatedPerson || Object.keys(updatedPerson).length === 0) {
+      console.warn("⚠️ No data to update — skipping request.");
+      return;
     }
-  };
+
+    // ✅ Step 2: Clean data before sending (convert undefined to null)
+    const cleanedData = Object.fromEntries(
+      Object.entries(updatedPerson).map(([key, value]) => [
+        key,
+        value === undefined ? null : value,
+      ])
+    );
+
+    console.log("📤 Sending update to server:", cleanedData);
+
+    // ✅ Step 3: Send the PUT request to backend
+    const response = await axios.put(
+      `http://localhost:5000/api/person/${userID}`,
+      cleanedData
+    );
+
+    // ✅ Step 4: Log confirmation
+    console.log("✅ Auto-saved successfully:", response.data);
+  } catch (error) {
+    // ✅ Step 5: Detailed error logging
+    console.error(
+      "❌ Auto-save failed:",
+      error.response?.data || error.message
+    );
+  }
+};
 
   // Real-time save on every character typed
   const handleChange = (e) => {
@@ -492,7 +518,7 @@ const Dashboard4 = (props) => {
                         setPerson(updatedPerson);
                         handleUpdate(updatedPerson);
                       }}
-                      onBlur={handleBlur}
+                    onBlur={() => handleUpdate(person)}
                     />
                   }
                   label={symptom.charAt(0).toUpperCase() + symptom.slice(1)}
@@ -570,7 +596,7 @@ const Dashboard4 = (props) => {
                                       setPerson(updatedPerson);
                                       handleUpdate(updatedPerson);
                                     }}
-                                    onBlur={handleBlur}
+                                  onBlur={() => handleUpdate(person)}
                                   />
                                   <span style={{ fontSize: "15px", fontFamily: "Arial" }}>Yes</span>
                                 </div>
@@ -588,7 +614,7 @@ const Dashboard4 = (props) => {
                                       setPerson(updatedPerson);
                                       handleUpdate(updatedPerson);
                                     }}
-                                    onBlur={handleBlur}
+                                  onBlur={() => handleUpdate(person)}
                                   />
                                   <span style={{ fontSize: "15px", fontFamily: "Arial" }}>No</span>
                                 </div>
@@ -628,7 +654,7 @@ const Dashboard4 = (props) => {
                             setPerson(updatedPerson);
                             handleUpdate(updatedPerson);
                           }}
-                          onBlur={handleBlur}
+                        onBlur={() => handleUpdate(person)}
                         />
                       }
                       label="Yes"
@@ -648,7 +674,7 @@ const Dashboard4 = (props) => {
                             setPerson(updatedPerson);
                             handleUpdate(updatedPerson);
                           }}
-                          onBlur={handleBlur}
+                        onBlur={() => handleUpdate(person)}
                         />
                       }
                       label="No"
@@ -683,7 +709,7 @@ const Dashboard4 = (props) => {
                   setPerson(updatedPerson);
                   handleUpdate(updatedPerson);
                 }}
-                onBlur={handleBlur}
+              onBlur={() => handleUpdate(person)}
               />
             </Box>
 
@@ -713,7 +739,7 @@ const Dashboard4 = (props) => {
                   setPerson(updatedPerson);
                   handleUpdate(updatedPerson);
                 }}
-                onBlur={handleBlur}
+              onBlur={() => handleUpdate(person)}
               />
             </Box>
 
@@ -761,7 +787,7 @@ const Dashboard4 = (props) => {
                               setPerson(updatedPerson);
                               handleUpdate(updatedPerson);
                             }}
-                            onBlur={handleBlur}
+                          onBlur={() => handleUpdate(person)}
                           />
                           <span style={{ fontSize: "15px", fontFamily: "Arial" }}>YES</span>
                         </Box>
@@ -779,7 +805,7 @@ const Dashboard4 = (props) => {
                               setPerson(updatedPerson);
                               handleUpdate(updatedPerson);
                             }}
-                            onBlur={handleBlur}
+                          onBlur={() => handleUpdate(person)}
                           />
                           <span style={{ fontSize: "15px", fontFamily: "Arial" }}>NO</span>
 
@@ -801,7 +827,7 @@ const Dashboard4 = (props) => {
                           setPerson(updatedPerson);
                           handleUpdate(updatedPerson);
                         }}
-                        onBlur={handleBlur}
+                      onBlur={() => handleUpdate(person)}
                         style={{
                           width: "200px",
                           height: "50px",
@@ -863,7 +889,7 @@ const Dashboard4 = (props) => {
                                   setPerson(updatedPerson);
                                   handleUpdate(updatedPerson);
                                 }}
-                                onBlur={handleBlur}
+                              onBlur={() => handleUpdate(person)}
                                 style={inputStyle}
                               />
                             </td>
@@ -888,7 +914,7 @@ const Dashboard4 = (props) => {
                                   setPerson(updatedPerson);
                                   handleUpdate(updatedPerson);
                                 }}
-                                onBlur={handleBlur}
+                              onBlur={() => handleUpdate(person)}
                                 style={inputStyle}
                               />
                             </td>
@@ -926,7 +952,7 @@ const Dashboard4 = (props) => {
                         setPerson(updatedPerson);
                         handleUpdate(updatedPerson);
                       }}
-                      onBlur={handleBlur}
+                    onBlur={() => handleUpdate(person)}
                       className="w-full border px-3 py-2 rounded"
                     />
                   </td>
@@ -946,7 +972,7 @@ const Dashboard4 = (props) => {
                         setPerson(updatedPerson);
                         handleUpdate(updatedPerson);
                       }}
-                      onBlur={handleBlur}
+                    onBlur={() => handleUpdate(person)}
                       className="w-full border px-3 py-2 rounded"
                     />
                   </td>
@@ -966,7 +992,7 @@ const Dashboard4 = (props) => {
                         setPerson(updatedPerson);
                         handleUpdate(updatedPerson);
                       }}
-                      onBlur={handleBlur}
+                    onBlur={() => handleUpdate(person)}
                       className="w-full border px-3 py-2 rounded"
                     />
                   </td>
@@ -986,7 +1012,7 @@ const Dashboard4 = (props) => {
                         setPerson(updatedPerson);
                         handleUpdate(updatedPerson);
                       }}
-                      onBlur={handleBlur}
+                    onBlur={() => handleUpdate(person)}
                       className="w-full border px-3 py-2 rounded"
                     />
                   </td>
@@ -1040,7 +1066,7 @@ const Dashboard4 = (props) => {
                               setPerson(updatedPerson);
                               handleUpdate(updatedPerson);
                             }}
-                            onBlur={handleBlur}
+                          onBlur={() => handleUpdate(person)}
                           />
                           <span style={{ fontSize: "15px", fontFamily: "Arial" }}>Physically Fit</span>
                         </div>
@@ -1058,7 +1084,7 @@ const Dashboard4 = (props) => {
                               setPerson(updatedPerson);
                               handleUpdate(updatedPerson);
                             }}
-                            onBlur={handleBlur}
+                          onBlur={() => handleUpdate(person)}
                           />
                           <span style={{ fontSize: "15px", fontFamily: "Arial" }}>For Compliance</span>
                         </div>
@@ -1101,7 +1127,7 @@ const Dashboard4 = (props) => {
                           setPerson(updatedPerson);
                           handleUpdate(updatedPerson);
                         }}
-                        onBlur={handleBlur}
+                      onBlur={() => handleUpdate(person)}
                         sx={{
                           backgroundColor: "white",
                           borderRadius: "8px",

@@ -621,7 +621,7 @@ app.post("/register_student", profileUpload.single("profile_picture"), async (re
       `INSERT INTO user_accounts 
        (person_id, role, last_name, middle_name, first_name, email, password, status, dprtmnt_id) 
        VALUES (?, 'student', ?, ?, ?, ?, ?, ?, ?)`,
-      [person_id, last_name, middle_name || null, first_name ,email.toLowerCase(), hashedPassword, status || 1, dprtmnt_id]
+      [person_id, last_name, middle_name || null, first_name, email.toLowerCase(), hashedPassword, status || 1, dprtmnt_id]
     );
 
     const [studentNumInsert] = await db3.query(`
@@ -674,8 +674,8 @@ app.put("/update_student/:id", profileUpload.single("profile_picture"), async (r
       LEFT JOIN student_status_table sst ON snt.student_number = sst.student_number
       LEFT JOIN year_level_table ylt ON sst.year_level_id = ylt.year_level_id
       WHERE ua.role = 'student' AND ua.id = ?;
-      `  
-    , [id]);
+      `
+      , [id]);
     if (existing.length === 0) return res.status(404).json({ message: "Student not found" });
 
     const current = existing[0];
@@ -1994,6 +1994,7 @@ app.get("/api/all-applicants", async (req, res) => {
   try {
     const [rows] = await db.execute(`
       SELECT
+        snt.student_number,
         p.person_id,
         p.last_name,
         p.first_name,
@@ -2016,6 +2017,7 @@ app.get("/api/all-applicants", async (req, res) => {
 
         /* latest prioritized upload id for this person */
         ruprio.upload_id AS upload_id,
+        ruprio.submitted_medical,
 
         /* ✅ allow NULL values to pass through */
         ruprio.submitted_documents,
@@ -2038,6 +2040,8 @@ app.get("/api/all-applicants", async (req, res) => {
         ON a.applicant_number = ea.applicant_id
       LEFT JOIN admission.entrance_exam_schedule AS ees
         ON ea.schedule_id = ees.schedule_id
+      LEFT JOIN enrollment.student_numbering_table AS snt
+        ON p.person_id = snt.person_id
 
       /* get aggregated missing_documents for display only */
       LEFT JOIN (
@@ -2108,7 +2112,6 @@ app.get("/api/all-applicants", async (req, res) => {
     res.status(500).send("Server error");
   }
 });
-
 
 // ================= VERIFIED & ECAT APPLICANTS =================
 // ================= VERIFIED & ECAT APPLICANTS =================
@@ -2615,8 +2618,7 @@ app.post("/api/notify-submission", async (req, res) => {
     res.status(500).json({ message: "Failed to notify", error: err.message });
   }
 });
-
-// GET person details by person_id
+// ✅ GET person details by person_id
 app.get("/api/person/:id", async (req, res) => {
   const { id } = req.params;
 
@@ -2629,88 +2631,57 @@ app.get("/api/person/:id", async (req, res) => {
 
     res.json(rows[0]);
   } catch (error) {
-    console.error("Error fetching person:", error);
+    console.error("❌ Error fetching person:", error);
     res.status(500).json({ error: "Database error" });
   }
 });
 
-// PUT update person details by person_id
+
+// ✅ PUT update person details by person_id
+// ✅ Unified and Safe PUT update person details by person_id
 app.put("/api/person/:id", async (req, res) => {
   const { id } = req.params;
-  const {
-    profile_img, campus, academicProgram, classifiedAs, applyingAs, program, program2, program3, yearLevel,
-    last_name, first_name, middle_name, extension, nickname, height, weight, lrnNumber, nolrnNumber, gender, pwdMember, pwdType, pwdId,
-    birthOfDate, age, birthPlace, languageDialectSpoken, citizenship, religion, civilStatus, tribeEthnicGroup,
-    cellphoneNumber, emailAddress,
-    presentStreet, presentBarangay, presentZipCode, presentRegion, presentProvince, presentMunicipality, presentDswdHouseholdNumber, sameAsPresentAddress,
-    permanentStreet, permanentBarangay, permanentZipCode, permanentRegion, permanentProvince, permanentMunicipality, permanentDswdHouseholdNumber,
-    solo_parent, father_deceased, father_family_name, father_given_name, father_middle_name, father_ext, father_nickname, father_education, father_education_level,
-    father_last_school, father_course, father_year_graduated, father_school_address, father_contact, father_occupation, father_employer,
-    father_income, father_email, mother_deceased, mother_family_name, mother_given_name, mother_middle_name, mother_ext, mother_nickname,
-    mother_education, mother_education_level, mother_last_school, mother_course, mother_year_graduated, mother_school_address, mother_contact,
-    mother_occupation, mother_employer, mother_income, mother_email, guardian, guardian_family_name, guardian_given_name,
-    guardian_middle_name, guardian_ext, guardian_nickname, guardian_address, guardian_contact, guardian_email, annual_income,
-    schoolLevel, schoolLastAttended, schoolAddress, courseProgram, honor, generalAverage, yearGraduated,
-    schoolLevel1, schoolLastAttended1, schoolAddress1, courseProgram1, honor1, generalAverage1, yearGraduated1, strand,
-    cough, colds, fever, asthma, faintingSpells, heartDisease, tuberculosis, frequentHeadaches, hernia, chronicCough,
-    headNeckInjury, hiv, highBloodPressure, diabetesMellitus, allergies, cancer, smokingCigarette, alcoholDrinking,
-    hospitalized, hospitalizationDetails, medications, hadCovid, covidDate, vaccine1Brand, vaccine1Date,
-    vaccine2Brand, vaccine2Date, booster1Brand, booster1Date, booster2Brand, booster2Date,
-    chestXray, cbc, urinalysis, otherworkups, symptomsToday, remarks, termsOfAgreement, created_at
-  } = req.body;
-
-
 
   try {
-    const [result] = await db.execute(`UPDATE person_table SET
-      profile_img=?, campus=?, academicProgram=?, classifiedAs=?, applyingAs=?, program=?, program2=?, program3=?, yearLevel=?,
-      last_name=?, first_name=?, middle_name=?, extension=?, nickname=?, height=?, weight=?, lrnNumber=?, nolrnNumber=?, gender=?, pwdMember=?, pwdType=?, pwdId=?,
-      birthOfDate=?, age=?, birthPlace=?, languageDialectSpoken=?, citizenship=?, religion=?, civilStatus=?, tribeEthnicGroup=?, 
-      cellphoneNumber=?, emailAddress=?,
-      presentStreet=?, presentBarangay=?, presentZipCode=?, presentRegion=?, presentProvince=?, presentMunicipality=?, presentDswdHouseholdNumber=?, 	sameAsPresentAddress=?,
-      permanentStreet=?, permanentBarangay=?, permanentZipCode=?, permanentRegion=?, permanentProvince=?, permanentMunicipality=?, permanentDswdHouseholdNumber=?,
-      solo_parent=?, father_deceased=?, father_family_name=?, father_given_name=?, father_middle_name=?, father_ext=?, father_nickname=?, father_education=?, father_education_level=?,
-      father_last_school=?, father_course=?, father_year_graduated=?, father_school_address=?, father_contact=?, father_occupation=?, father_employer=?,
-      father_income=?, father_email=?, mother_deceased=?, mother_family_name=?, mother_given_name=?, mother_middle_name=?,mother_ext=?, mother_nickname=?,
-      mother_education=?, mother_education_level=?, mother_last_school=?, mother_course=?, mother_year_graduated=?, mother_school_address=?, mother_contact=?,
-      mother_occupation=?, mother_employer=?, mother_income=?, mother_email=?, guardian=?, guardian_family_name=?, guardian_given_name=?,
-      guardian_middle_name=?, guardian_ext=?, guardian_nickname=?, guardian_address=?, guardian_contact=?, guardian_email=?, annual_income=?,
-      schoolLevel=?, schoolLastAttended=?, schoolAddress=?, courseProgram=?, honor=?, generalAverage=?, yearGraduated=?,
-      schoolLevel1=?, schoolLastAttended1=?, schoolAddress1=?, courseProgram1=?, honor1=?, generalAverage1=?, yearGraduated1=?, strand=?,
-      cough=?, colds=?, fever=?, asthma=?, faintingSpells=?, heartDisease=?, tuberculosis=?, frequentHeadaches=?, hernia=?, chronicCough=?,
-      headNeckInjury=?, hiv=?, highBloodPressure=?, diabetesMellitus=?, allergies=?, cancer=?, smokingCigarette=?, alcoholDrinking=?,
-      hospitalized=?, hospitalizationDetails=?, medications=?, hadCovid=?, covidDate=?, vaccine1Brand=?, vaccine1Date=?,
-      vaccine2Brand=?, vaccine2Date=?, booster1Brand=?, booster1Date=?, booster2Brand=?, booster2Date=?,
-      chestXray=?, cbc=?, urinalysis=?, otherworkups=?, symptomsToday=?, remarks=?, termsOfAgreement=?, created_at=?
-      WHERE person_id=?`, [
-      profile_img, campus, academicProgram, classifiedAs, applyingAs, program, program2, program3, yearLevel,
-      last_name, first_name, middle_name, extension, nickname, height, weight, lrnNumber, nolrnNumber, gender, pwdMember, pwdType, pwdId,
-      birthOfDate, age, birthPlace, languageDialectSpoken, citizenship, religion, civilStatus, tribeEthnicGroup,
-      cellphoneNumber, emailAddress,
-      presentStreet, presentBarangay, presentZipCode, presentRegion, presentProvince, presentMunicipality, presentDswdHouseholdNumber, sameAsPresentAddress,
-      permanentStreet, permanentBarangay, permanentZipCode, permanentRegion, permanentProvince, permanentMunicipality, permanentDswdHouseholdNumber,
-      solo_parent, father_deceased, father_family_name, father_given_name, father_middle_name, father_ext, father_nickname, father_education, father_education_level,
-      father_last_school, father_course, father_year_graduated, father_school_address, father_contact, father_occupation, father_employer,
-      father_income, father_email, mother_deceased, mother_family_name, mother_given_name, mother_middle_name, mother_ext, mother_nickname,
-      mother_education, mother_education_level, mother_last_school, mother_course, mother_year_graduated, mother_school_address, mother_contact,
-      mother_occupation, mother_employer, mother_income, mother_email, guardian, guardian_family_name, guardian_given_name,
-      guardian_middle_name, guardian_ext, guardian_nickname, guardian_address, guardian_contact, guardian_email, annual_income,
-      schoolLevel, schoolLastAttended, schoolAddress, courseProgram, honor, generalAverage, yearGraduated,
-      schoolLevel1, schoolLastAttended1, schoolAddress1, courseProgram1, honor1, generalAverage1, yearGraduated1, strand,
-      cough, colds, fever, asthma, faintingSpells, heartDisease, tuberculosis, frequentHeadaches, hernia, chronicCough,
-      headNeckInjury, hiv, highBloodPressure, diabetesMellitus, allergies, cancer, smokingCigarette, alcoholDrinking,
-      hospitalized, hospitalizationDetails, medications, hadCovid, covidDate, vaccine1Brand, vaccine1Date,
-      vaccine2Brand, vaccine2Date, booster1Brand, booster1Date, booster2Brand, booster2Date,
-      chestXray, cbc, urinalysis, otherworkups, symptomsToday, remarks, termsOfAgreement, created_at, id
-    ]);
+    // 1️⃣ Validate request body
+    if (!req.body || Object.keys(req.body).length === 0) {
+      return res.status(400).json({ error: "No fields provided for update" });
+    }
+
+    // 2️⃣ Clean the incoming data
+    const cleanedEntries = Object.entries(req.body)
+      // remove undefined keys
+      .filter(([_, value]) => value !== undefined)
+      // treat empty string as NULL
+      .map(([key, value]) => [key, value === "" ? null : value]);
+
+    // 3️⃣ Make sure we have valid data to update
+    if (cleanedEntries.length === 0) {
+      return res.status(400).json({ error: "No valid fields to update" });
+    }
+
+    // 4️⃣ Build dynamic SQL
+    const setClause = cleanedEntries.map(([key]) => `${key}=?`).join(", ");
+    const values = cleanedEntries.map(([_, value]) => value);
+    values.push(id); // add person_id for WHERE clause
+
+    const sql = `UPDATE person_table SET ${setClause} WHERE person_id=?`;
+
+    // 5️⃣ Execute query
+    const [result] = await db.execute(sql, values);
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "No record updated" });
+      return res.status(404).json({ error: "Person not found or no changes made" });
     }
-    res.json({ message: "Person updated successfully" });
+
+    // 6️⃣ Success
+    res.json({ message: "✅ Person updated successfully" });
   } catch (error) {
-    console.error("Error updating person:", error);
-    res.status(500).json({ error: "Database error" });
+    console.error("❌ Error updating person:", error);
+    res.status(500).json({
+      error: "Database error during update",
+      details: error.message,
+    });
   }
 });
 
@@ -2970,29 +2941,6 @@ app.get("/api/person/:id", async (req, res) => {
   } catch (error) {
     console.error("Error fetching person:", error);
     res.status(500).json({ error: "Database error" });
-  }
-});
-
-// ✅ 3. Flexible update person by person_id
-app.put("/api/person/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-    const fields = req.body; // object { field: value }
-
-    if (!Object.keys(fields).length)
-      return res.status(400).json({ error: "No fields to update" });
-
-    const sql = `
-      UPDATE person_table
-      SET ${Object.keys(fields).map((key) => `${key}=?`).join(", ")}
-      WHERE person_id=?
-    `;
-    await db.execute(sql, [...Object.values(fields), id]);
-
-    res.json({ message: "Person updated successfully" });
-  } catch (error) {
-    console.error("Error updating person:", error);
-    res.status(500).json({ error: "Database error", details: error.message });
   }
 });
 
@@ -4735,44 +4683,166 @@ WHERE proctor LIKE ?
     }
   });
 
-  // 🔹 Save exam scores for a single applicant
-  app.put("/api/interview/:applicant_number", async (req, res) => {
-    const { applicant_number } = req.params;
-    const { qualifying_exam_score, qualifying_interview_score, user_person_id } = req.body;
-
+  // ✅ Unified Save or Update for Qualifying / Interview Scores (merged + complete)
+  // ✅ Unified Save or Update for Qualifying / Interview Scores (safe + no deadlocks)
+  // ✅ Unified Save or Update for Qualifying / Interview Scores (Final version with full actor info)
+  app.post("/api/interview/save", async (req, res) => {
     try {
-      // 1️⃣ Get applicant person_id
-      const person_id = await getPersonIdByApplicantNumber(applicant_number);
-      if (!person_id) {
-        return res.status(404).json({ success: false, message: "Applicant not found" });
-      }
+      const { applicant_number, qualifying_exam_score, qualifying_interview_score, user_person_id } = req.body;
 
-      // 2️⃣ Fetch old scores
+      // 1️⃣ Find person_id of applicant
+      const [rows] = await db.query(
+        "SELECT person_id FROM applicant_numbering_table WHERE applicant_number = ?",
+        [applicant_number]
+      );
+      if (rows.length === 0) {
+        return res.status(400).json({ error: "Applicant number not found" });
+      }
+      const personId = rows[0].person_id;
+
+      // 2️⃣ Fetch old results
       const [oldRows] = await db.query(
         "SELECT qualifying_result, interview_result FROM person_status_table WHERE person_id = ?",
-        [person_id]
+        [personId]
       );
-      const oldData = oldRows[0] || {};
+      const oldData = oldRows[0] || null;
 
+      // 3️⃣ Compute new scores
       const qExam = Number(qualifying_exam_score) || 0;
       const qInterview = Number(qualifying_interview_score) || 0;
       const totalAve = (qExam + qInterview) / 2;
 
-      // 3️⃣ Update database
+      // 4️⃣ Insert or update (Upsert)
       await db.query(
-        `UPDATE person_status_table
-       SET qualifying_result = ?, interview_result = ?, exam_result = ?
-       WHERE person_id = ?`,
-        [qExam, qInterview, totalAve, person_id]
+        `INSERT INTO person_status_table (person_id, qualifying_result, interview_result, exam_result)
+       VALUES (?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         qualifying_result = VALUES(qualifying_result),
+         interview_result = VALUES(interview_result),
+         exam_result = VALUES(exam_result)`,
+        [personId, qExam, qInterview, totalAve]
       );
 
-      // 4️⃣ Get actor info (registrar)
-      let actorEmail = "earistmis@gmail.com";
+      // 5️⃣ Get actor info using same format as exam/save
+      let actorEmail = "system@earist.edu.ph";
       let actorName = "SYSTEM";
 
       if (user_person_id) {
         const [actorRows] = await db3.query(
-          "SELECT email, role, employee_id, last_name, first_name, middle_name FROM user_accounts WHERE person_id = ? LIMIT 1",
+          `SELECT email, role, employee_id, last_name, first_name, middle_name
+         FROM user_accounts
+         WHERE person_id = ? LIMIT 1`,
+          [user_person_id]
+        );
+
+        if (actorRows.length > 0) {
+          const u = actorRows[0];
+          const role = u.role?.toUpperCase() || "UNKNOWN";
+          const empId = u.employee_id || "N/A";
+          const lname = u.last_name || "";
+          const fname = u.first_name || "";
+          const mname = u.middle_name || "";
+          const email = u.email || "";
+
+          actorEmail = email;
+          actorName = `${role} (${empId}) - ${lname}, ${fname} ${mname}`.trim();
+        }
+      }
+
+      // 6️⃣ Detect and log changes
+      const changes = [];
+      if (oldData) {
+        if (oldData.qualifying_result != qExam)
+          changes.push(`Qualifying Exam Result: ${oldData.qualifying_result ?? 0} → ${qExam}`);
+        if (oldData.interview_result != qInterview)
+          changes.push(`Interview Result: ${oldData.interview_result ?? 0} → ${qInterview}`);
+      } else {
+        changes.push(`New Qualifying and Interview scores added`);
+      }
+
+      // 7️⃣ Create notification once (no duplicates or deadlocks)
+      if (changes.length > 0) {
+        const message = `📝 ${changes.join(" | ")} updated for Applicant #${applicant_number}`;
+
+        await db.query(
+          `INSERT INTO notifications (type, message, applicant_number, actor_email, actor_name, timestamp)
+         SELECT ?, ?, ?, ?, ?, NOW()
+         FROM DUAL
+         WHERE NOT EXISTS (
+           SELECT 1 FROM notifications
+           WHERE applicant_number = ?
+             AND message = ?
+             AND DATE(timestamp) = CURDATE()
+         )
+         LIMIT 1`,
+          ["update", message, applicant_number, actorEmail, actorName, applicant_number, message]
+        );
+
+        io.emit("notification", {
+          type: "update",
+          message,
+          applicant_number,
+          actor_email: actorEmail,
+          actor_name: actorName,
+          timestamp: new Date().toISOString(),
+        });
+      }
+
+      res.json({ success: true, message: "Qualifying/Interview results saved successfully!" });
+    } catch (err) {
+      console.error("❌ Error saving qualifying/interview results:", err);
+      res.status(500).json({ error: "Failed to save qualifying/interview results" });
+    }
+  });
+
+
+  app.post("/exam/save", async (req, res) => {
+    try {
+      const { applicant_number, english, science, filipino, math, abstract, final_rating, user_person_id } = req.body;
+
+      // 1️⃣ Find person_id of applicant
+      const [rows] = await db.query(
+        "SELECT person_id FROM applicant_numbering_table WHERE applicant_number = ?",
+        [applicant_number]
+      );
+      if (rows.length === 0) {
+        return res.status(400).json({ error: "Applicant number not found" });
+      }
+      const personId = rows[0].person_id;
+
+      // 2️⃣ Fetch old exam data
+      const [oldRows] = await db.query(
+        "SELECT English, Science, Filipino, Math, Abstract FROM admission_exam WHERE person_id = ?",
+        [personId]
+      );
+      const oldData = oldRows[0] || null;
+
+      // 3️⃣ Insert or update scores
+      await db.query(
+        `INSERT INTO admission_exam 
+        (person_id, English, Science, Filipino, Math, Abstract, final_rating, user, date_created)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())
+       ON DUPLICATE KEY UPDATE
+         English = VALUES(English),
+         Science = VALUES(Science),
+         Filipino = VALUES(Filipino),
+         Math = VALUES(Math),
+         Abstract = VALUES(Abstract),
+         final_rating = VALUES(final_rating),
+         user = VALUES(user),
+         date_created = VALUES(date_created)`,
+        [personId, english, science, filipino, math, abstract, final_rating, user_person_id]
+      );
+
+      // 4️⃣ Get actor info using person_id from user_accounts
+      let actorEmail = "system@earist.edu.ph";
+      let actorName = "SYSTEM";
+
+      if (user_person_id) {
+        const [actorRows] = await db3.query(
+          `SELECT email, role, employee_id, last_name, first_name, middle_name 
+         FROM user_accounts 
+         WHERE person_id = ? LIMIT 1`,
           [user_person_id]
         );
 
@@ -4790,52 +4860,50 @@ WHERE proctor LIKE ?
         }
       }
 
-      // 🧠 If frontend didn’t pass user_person_id, fallback manually:
-      if (actorName === "SYSTEM" || !actorEmail || actorEmail === "earistmis@gmail.com") {
-        actorName = "REGISTRAR (224-06342M) - Montano, Mark Anthony Placido";
-        actorEmail = "markmontano522@gmail.com";
+      // 5️⃣ Check changes if updating existing record
+      if (oldData) {
+        const subjects = [
+          { key: "English", label: "English", newVal: english },
+          { key: "Science", label: "Science", newVal: science },
+          { key: "Filipino", label: "Filipino", newVal: filipino },
+          { key: "Math", label: "Math", newVal: math },
+          { key: "Abstract", label: "Abstract", newVal: abstract },
+        ];
+
+        for (const subj of subjects) {
+          const oldVal = oldData[subj.key];
+          if (oldVal != subj.newVal) {
+            const message = `📝 Entrance Exam updated (${subj.label}: ${oldVal ?? 0} → ${subj.newVal}) for Applicant #${applicant_number}`;
+
+            await db.query(
+              `INSERT INTO notifications (type, message, applicant_number, actor_email, actor_name, timestamp)
+             SELECT ?, ?, ?, ?, ?, NOW()
+             FROM DUAL
+             WHERE NOT EXISTS (
+               SELECT 1 FROM notifications
+               WHERE applicant_number = ?
+                 AND message = ?
+                 AND DATE(timestamp) = CURDATE()
+             )`,
+              ["update", message, applicant_number, actorEmail, actorName, applicant_number, message]
+            );
+
+            io.emit("notification", {
+              type: "update",
+              message,
+              applicant_number,
+              actor_email: actorEmail,
+              actor_name: actorName,
+              timestamp: new Date().toISOString(),
+            });
+          }
+        }
       }
 
-      // 5️⃣ Determine what changed
-      const examChanged = oldData.qualifying_result != qExam;
-      const interviewChanged = oldData.interview_result != qInterview;
-
-      if (examChanged || interviewChanged) {
-        const changedFields = [];
-        if (examChanged) changedFields.push(`Qualifying Exam Result: ${qExam}`);
-        if (interviewChanged) changedFields.push(`Interview Result: ${qInterview}`);
-
-        const message = `📝 ${changedFields.join(" | ")} updated for Applicant #${applicant_number}`;
-
-        // 6️⃣ Prevent duplicate logs
-        await db.query(
-          `INSERT INTO notifications (type, message, applicant_number, actor_email, actor_name, timestamp)
-         SELECT ?, ?, ?, ?, ?, NOW()
-         FROM DUAL
-         WHERE NOT EXISTS (
-           SELECT 1 FROM notifications
-           WHERE applicant_number = ?
-             AND message = ?
-             AND timestamp >= NOW() - INTERVAL 2 SECOND
-         )`,
-          ["update", message, applicant_number, actorEmail, actorName, applicant_number, message]
-        );
-
-        // 7️⃣ Emit real-time notification
-        io.emit("notification", {
-          type: "update",
-          message,
-          applicant_number,
-          actor_email: actorEmail,
-          actor_name: actorName,
-          timestamp: new Date().toISOString(),
-        });
-      }
-
-      res.json({ success: true, message: "Scores updated successfully" });
+      res.json({ success: true, message: "Exam data saved!" });
     } catch (err) {
-      console.error("❌ Error updating scores:", err);
-      res.status(500).json({ success: false, message: "Server error" });
+      console.error("❌ Save error:", err);
+      res.status(500).json({ error: "Failed to save exam data" });
     }
   });
 
@@ -5105,86 +5173,6 @@ WHERE proctor LIKE ?
 
   // 2) PUT update (must exist)
   // 📌 Update single Qualifying/Interview scores + log notifications
-  app.put("/api/interview/:applicant_number", async (req, res) => {
-    const { applicant_number } = req.params;
-    const { qualifying_exam_score, qualifying_interview_score, user_person_id } = req.body;
-
-    try {
-      const person_id = await getPersonIdByApplicantNumber(applicant_number);
-      if (!person_id) {
-        return res.status(404).json({ success: false, message: "Applicant not found" });
-      }
-
-      // 1️⃣ Fetch old data
-      const [oldRows] = await db.query(
-        "SELECT qualifying_result, interview_result FROM person_status_table WHERE person_id = ?",
-        [person_id]
-      );
-      const oldData = oldRows[0] || {};
-
-      const qExam = Number(qualifying_exam_score) || 0;
-      const qInterview = Number(qualifying_interview_score) || 0;
-      const totalAve = (qExam + qInterview) / 2;
-
-      // 2️⃣ Update
-      await db.query(
-        `UPDATE person_status_table
-       SET qualifying_result = ?, interview_result = ?, exam_result = ?
-       WHERE person_id = ?`,
-        [qExam, qInterview, totalAve, person_id]
-      );
-
-
-      const [actorRows] = await db3.query(
-        "SELECT person_id, email, role FROM user_accounts WHERE person_id = ? LIMIT 1",
-        [user_person_id]
-      );
-      const actor = actorRows[0];
-      const actorEmail = actor?.email || "earistmis@gmail.com";
-      const actorName = actor?.role ? actor.role.toUpperCase() : "SYSTEM";
-
-
-      // 4️⃣ Compare changes
-      const changes = [];
-      if (oldData.qualifying_result !== undefined && oldData.qualifying_result != qExam) {
-        changes.push("Qualifying Exam Result");
-      }
-      if (oldData.interview_result !== undefined && oldData.interview_result != qInterview) {
-        changes.push("Interview Result");
-      }
-
-      // 5️⃣ Insert notifications if changed
-      if (changes.length > 0) {
-        const message = `📝 ${changes.join(", ")} updated for Applicant #${applicant_number}`;
-
-        await db.query(
-          `INSERT INTO notifications (type, message, applicant_number, actor_email, actor_name, timestamp)
-         SELECT ?, ?, ?, ?, ?, NOW()
-         WHERE NOT EXISTS (
-           SELECT 1 FROM notifications
-           WHERE applicant_number = ?
-             AND message = ?
-             AND timestamp >= NOW() - INTERVAL 1 SECOND
-         )`,
-          ["update", message, applicant_number, actorEmail, actorName, applicant_number, message]
-        );
-
-        io.emit("notification", {
-          type: "update",
-          message,
-          applicant_number,
-          actor_email: actorEmail,
-          actor_name: actorName,
-          timestamp: new Date().toISOString(),
-        });
-      }
-
-      res.json({ success: true, message: "Scores updated successfully" });
-    } catch (err) {
-      console.error("❌ Error updating scores:", err);
-      res.status(500).json({ success: false, message: "Server error" });
-    }
-  });
 
 
   // ---------------------------------------------------------
@@ -5238,75 +5226,111 @@ WHERE proctor LIKE ?
   // ---------------------------------------------------------
   // 3) Update by applicant_number (same mapping)
   // ---------------------------------------------------------
-  app.put("/api/interview/:applicant_number", async (req, res) => {
-    const { applicant_number } = req.params;
-    const { qualifying_exam_score, qualifying_interview_score, user_person_id } = req.body;
+  // ---------------------------------------------------------
+  // Save or Update Interview Scores
+  // ---------------------------------------------------------
+  async function insertNotificationOnce({ type = "update", message, applicant_number, actorEmail, actorName }) {
+    // Prevent duplicates in two ways:
+    // 1) If exact same message exists within last 5 seconds -> skip (protects against double-requests)
+    // 2) Also skip if same message already exists today -> skip (daily dedupe)
+    await db.query(
+      `INSERT INTO notifications (type, message, applicant_number, actor_email, actor_name, timestamp)
+     SELECT ?, ?, ?, ?, ?, NOW()
+     FROM DUAL
+     WHERE NOT EXISTS (
+       SELECT 1 FROM notifications
+       WHERE applicant_number = ?
+         AND message = ?
+         AND (timestamp >= NOW() - INTERVAL 5 SECOND OR DATE(timestamp) = CURDATE())
+     )`,
+      [type, message, applicant_number, actorEmail, actorName, applicant_number, message]
+    );
+  }
 
+  // ---------------------------------------------------------
+  // POST /api/interview  (create or save — now uses same logic)
+  app.post("/api/interview", async (req, res) => {
     try {
+      const { applicant_number, qualifying_exam_score, qualifying_interview_score, user_person_id } = req.body;
       const person_id = await getPersonIdByApplicantNumber(applicant_number);
-      if (!person_id) {
-        return res.status(404).json({ success: false, message: "Applicant not found" });
-      }
+      if (!person_id) return res.status(404).json({ error: "Applicant not found" });
 
+      const qExam = Number(qualifying_exam_score) || 0;
+      const qInterview = Number(qualifying_interview_score) || 0;
+      const totalAve = (qExam + qInterview) / 2;
+
+      // fetch old data if any
       const [oldRows] = await db.query(
         "SELECT qualifying_result, interview_result FROM person_status_table WHERE person_id = ?",
         [person_id]
       );
       const oldData = oldRows[0] || {};
 
-      const qExam = Number(qualifying_exam_score) || 0;
-      const qInterview = Number(qualifying_interview_score) || 0;
-      const totalAve = (qExam + qInterview) / 2;
-
-      await db.query(
+      // Upsert: update or insert
+      const [updateResult] = await db.query(
         `UPDATE person_status_table
        SET qualifying_result = ?, interview_result = ?, exam_result = ?
        WHERE person_id = ?`,
         [qExam, qInterview, totalAve, person_id]
       );
-
-      const [actorRows] = await db3.query(
-        "SELECT person_id, email, role FROM user_accounts WHERE person_id = ? LIMIT 1",
-        [user_person_id]
-      );
-      const actor = actorRows[0];
-      const actorEmail = actor?.email || "earistmis@gmail.com";
-      const actorName = actor?.role ? actor.role.toUpperCase() : "SYSTEM";
-
-      const changes = [];
-      if (oldData.qualifying_result != qExam) changes.push("Qualifying Exam Result");
-      if (oldData.interview_result != qInterview) changes.push("Interview Result");
-
-      if (changes.length > 0) {
-        const message = `📝 ${changes.join(", ")} updated for Applicant #${applicant_number}`;
+      if (updateResult.affectedRows === 0) {
         await db.query(
-          `INSERT INTO notifications (type, message, applicant_number, actor_email, actor_name, timestamp)
-         SELECT ?, ?, ?, ?, ?, NOW()
-         WHERE NOT EXISTS (
-           SELECT 1 FROM notifications
-           WHERE applicant_number = ?
-             AND message = ?
-             AND timestamp >= NOW() - INTERVAL 1 SECOND
-         )`,
-          ["update", message, applicant_number, actorEmail, actorName, applicant_number, message]
+          `INSERT INTO person_status_table (person_id, qualifying_result, interview_result, exam_result)
+         VALUES (?, ?, ?, ?)`,
+          [person_id, qExam, qInterview, totalAve]
         );
-
-        io.emit("notification", {
-          type: "update",
-          message,
-          applicant_number,
-          actor_email: actorEmail,
-          actor_name: actorName,
-          timestamp: new Date().toISOString(),
-        });
       }
 
-      res.json({ success: true, message: "Scores updated successfully" });
+      // Actor info (from enrollment DB)
+      const [actorRows] = await db3.query(
+        "SELECT email, role, last_name, first_name, middle_name FROM user_accounts WHERE person_id = ? LIMIT 1",
+        [user_person_id]
+      );
+      const actor = actorRows[0] || {};
+      const actorEmail = actor.email || "earistmis@gmail.com";
+      const actorName = actor.last_name
+        ? `${actor.role ? actor.role.toUpperCase() : ""} (${actor.employee_id || ""}) - ${actor.last_name}, ${actor.first_name || ""} ${actor.middle_name || ""}`.trim()
+        : (actor.role ? actor.role.toUpperCase() : "SYSTEM");
+
+      // Build per-field change list (no combined message)
+      const scoreChanges = [
+        { key: "Qualifying Exam Result", oldVal: (oldData.qualifying_result ?? 0), newVal: qExam },
+        { key: "Interview Result", oldVal: (oldData.interview_result ?? 0), newVal: qInterview },
+      ];
+
+      for (const s of scoreChanges) {
+        if (s.oldVal != s.newVal) {
+          const message = `📝 ${s.key} updated (${s.oldVal} → ${s.newVal}) for Applicant #${applicant_number}`;
+
+          // Insert guard prevents duplicates (short timeframe + daily)
+          await insertNotificationOnce({
+            type: "update",
+            message,
+            applicant_number,
+            actorEmail,
+            actorName,
+          });
+
+          io.emit("notification", {
+            type: "update",
+            message,
+            applicant_number,
+            actor_email: actorEmail,
+            actor_name: actorName,
+            timestamp: new Date().toISOString(),
+          });
+        }
+      }
+
+      return res.json({ message: "Scores saved successfully" });
     } catch (err) {
-      console.error("❌ Error updating scores:", err);
-      res.status(500).json({ success: false, message: "Server error" });
+      console.error("🔥 Error saving scores:", err);
+      return res.status(500).json({ error: err.message });
     }
   });
+
+  // ---------------------------------------------------------
+  // PUT /api/interview/:applicant_number  (update)
 
 
   // ---------------------- Assign Student Number ----------------------
@@ -6272,7 +6296,7 @@ io.on("connection", (socket) => {
 
         // 🟢 Final clean format — no HTML
         // You’ll color employee ID on frontend
-        actorName = `${role} (${empId}) - ${lname}, ${fname} ${mname} - ${email}`.trim();
+        actorName = `${role} (${empId}) - ${lname}, ${fname} ${mname} `.trim();
       }
 
       // ✅ 2️⃣ Fetch applicants with schedule
@@ -11947,6 +11971,9 @@ app.put("/api/submitted-medical/:upload_id", async (req, res) => {
   const { upload_id } = req.params;
   const { submitted_medical, user_person_id } = req.body;
 
+  console.log(upload_id, submitted_medical, user_person_id);
+
+
   try {
     // 1️⃣ Find person_id for logging
     const [[row]] = await db.query(
@@ -11954,6 +11981,8 @@ app.put("/api/submitted-medical/:upload_id", async (req, res) => {
       [upload_id]
     );
     if (!row) return res.status(404).json({ error: "Upload not found" });
+
+    console.log(row)
 
     const person_id = row.person_id;
 
@@ -11970,8 +11999,8 @@ app.put("/api/submitted-medical/:upload_id", async (req, res) => {
 
     // 3️⃣ Toggle medical status
     await db.query(
-      "UPDATE requirement_uploads SET submitted_medical = ? WHERE upload_id = ?",
-      [submitted_medical ? 1 : 0, upload_id]
+      "UPDATE requirement_uploads SET submitted_medical = ? WHERE person_id = ?",
+      [submitted_medical ? 1 : 0, person_id]
     );
 
     // 4️⃣ Log notification
@@ -12012,7 +12041,6 @@ app.put("/api/submitted-medical/:upload_id", async (req, res) => {
     res.status(500).json({ error: "Failed to toggle submitted medical" });
   }
 });
-
 app.get("/api/requirements", async (req, res) => {
   try {
     const [rows] = await db.query("SELECT id, description FROM requirements_table ORDER BY id ASC");

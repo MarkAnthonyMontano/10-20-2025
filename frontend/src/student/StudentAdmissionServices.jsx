@@ -1,4 +1,5 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import { Box, Container } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
 import SentimentVerySatisfiedIcon from '@mui/icons-material/SentimentVerySatisfied';
@@ -7,33 +8,140 @@ import MoodBadIcon from '@mui/icons-material/MoodBad';
 import SentimentVeryDissatisfiedIcon from '@mui/icons-material/SentimentVeryDissatisfied';
 import SentimentSatisfiedIcon from '@mui/icons-material/SentimentSatisfied';
 import { FcPrint } from "react-icons/fc";
+import axios from "axios";
 
 const StudentAdmissionServices = () => {
+     const settings = useContext(SettingsContext);
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+    const [companyName, setCompanyName] = useState("");
+
+    useEffect(() => {
+        if (settings) {
+            // ✅ load dynamic logo
+            if (settings.logo_url) {
+                setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+            } else {
+                setFetchedLogo(EaristLogo);
+            }
+
+            // ✅ load dynamic name + address
+            if (settings.company_name) setCompanyName(settings.company_name);
+            if (settings.campus_address) setCampusAddress(settings.campus_address);
+        }
+    }, [settings]);
+
+    const words = companyName.trim().split(" ");
+    const middleIndex = Math.ceil(words.length / 2);
+    const firstLine = words.slice(0, middleIndex).join(" ");
+    const secondLine = words.slice(middleIndex).join(" ");
+
+
+    const [person, setPerson] = useState({
+
+        profile_img: "",
+        campus: "",
+        academicProgram: "",
+        classifiedAs: "",
+        program: "",
+        program2: "",
+        program3: "",
+        yearLevel: "",
+        last_name: "",
+        first_name: "",
+        middle_name: "",
+        extension: "",
+        nickname: "",
+        height: "",
+        weight: "",
+        lrnNumber: "",
+        gender: "",
+        pwdType: "",
+        pwdId: "",
+        birthOfDate: "",
+        age: "",
+        birthPlace: "",
+        languageDialectSpoken: "",
+        citizenship: "",
+        religion: "",
+        civilStatus: "",
+        tribeEthnicGroup: "",
+        otherEthnicGroup: "",
+        cellphoneNumber: "",
+        emailAddress: "",
+        telephoneNumber: "",
+        facebookAccount: "",
+        presentStreet: "",
+        presentBarangay: "",
+        presentZipCode: "",
+        presentRegion: "",
+        presentProvince: "",
+        presentMunicipality: "",
+        presentDswdHouseholdNumber: "",
+        permanentStreet: "",
+        permanentBarangay: "",
+        permanentZipCode: "",
+        permanentRegion: "",
+        permanentProvince: "",
+        permanentMunicipality: "",
+        permanentDswdHouseholdNumber: "",
+        father_deceased: "",
+        father_family_name: "", father_given_name: "", father_middle_name: "", father_ext: "", father_contact: "", father_occupation: "",
+        father_income: "", father_email: "", mother_deceased: "", mother_family_name: "", mother_given_name: "", mother_middle_name: "",
+        mother_contact: "", mother_occupation: "", mother_income: "", guardian: "", guardian_family_name: "", guardian_given_name: "",
+        guardian_middle_name: "", guardian_ext: "", guardian_nickname: "", guardian_address: "", guardian_contact: "", guardian_email: "",
+    });
+
+
+    useEffect(() => {
+        console.log("Fetched campus:", person.campus);
+    }, [person]);
+
+
+    const campusAddresses = {
+        0: "Nagtahan St. Sampaloc, Manila",
+        1: "Poblacion 5, Congressional Road, General Mariano Alvarez,",
+    };
+
+
+    const campusAddress = campusAddresses[person?.campus] || "";
+
+    // ✅ Fetch person data from backend
+    const fetchPersonData = async (id) => {
+        try {
+            const res = await axios.get(`http://localhost:5000/api/person/${id}`);
+            setPerson(res.data); // make sure backend returns the correct format
+        } catch (error) {
+            console.error("Failed to fetch person:", error);
+        }
+    };
 
     const [userID, setUserID] = useState("");
     const [user, setUser] = useState("");
     const [userRole, setUserRole] = useState("");
 
-    useEffect(() => {
-        const storedUser = localStorage.getItem("email");
-        const storedRole = localStorage.getItem("role");
-        const storedID = localStorage.getItem("person_id");
-
-        if (storedUser && storedRole && storedID) {
-            setUser(storedUser);
-            setUserRole(storedRole);
-            setUserID(storedID);
-
-            if (storedRole === "student") {
-
-            } else {
-                window.location.href = "/login";
-            }
-        } else {
-            window.location.href = "/login";
-        }
-    }, []);
-
+   
+     useEffect(() => {
+       const storedUser = localStorage.getItem("email");
+       const storedRole = localStorage.getItem("role");
+       const storedID = localStorage.getItem("person_id");
+   
+       if (storedUser && storedRole && storedID) {
+         setUser(storedUser);
+         setUserRole(storedRole);
+         setUserID(storedID);
+   
+         if (storedRole === "applicant" || storedRole === "registrar" || storedRole === "student") {
+           fetchPersonData(storedID);
+         } else {
+           window.location.href = "/login";
+         }
+       } else {
+         window.location.href = "/login";
+       }
+     }, []);
+   
+   
+   
 
 
 
@@ -129,6 +237,7 @@ const StudentAdmissionServices = () => {
 
 
 
+
     return (
         <Box sx={{ height: 'calc(95vh - 80px)', overflowY: 'auto', paddingRight: 1, backgroundColor: 'transparent' }}>
             <Container>
@@ -199,17 +308,20 @@ const StudentAdmissionServices = () => {
                                         {/* Logo */}
                                         <div style={{ flexShrink: 0, marginRight: "20px" }}>
                                             <img
-                                                src={EaristLogo}
-                                                alt="Earist Logo"
+                                                src={fetchedLogo}
+                                                alt="School Logo"
                                                 style={{
-                                                    width: "120px",
-                                                    height: "120px",
-                                                    objectFit: "contain",
+                                                    width: "120px",       // ✅ same width
+                                                    height: "120px",      // ✅ same height
+                                                    objectFit: "cover",   // ✅ ensures image fills circle correctly
                                                     marginLeft: "10px",
-                                                    marginTop: "-25px"
+                                                    marginTop: "-25px",
+                                                    borderRadius: "50%",  // ✅ perfectly circular
+
                                                 }}
                                             />
                                         </div>
+
 
                                         <div style={{
                                             flexGrow: 1,
@@ -224,29 +336,35 @@ const StudentAdmissionServices = () => {
                                                 marginLeft: "-145px",
                                                 fontSize: "12px",
                                                 fontFamily: "Arial",
-                                                letterSpacing: '1px',
+                                                letterSpacing: '2px',
                                                 fontWeight: "normal"
                                             }}>
                                                 Republic of the Philippines
                                             </div>
 
-                                            <div style={{
-                                                marginLeft: "-145px",
-                                                fontSize: "12px",
-                                                fontFamily: "Arial",
-                                                letterSpacing: '2px'
-                                            }}>
-                                                <b>EULOGIO "AMANG" RODRIGUEZ</b>
+                                            <div
+                                                style={{
+                                                    marginLeft: "-145px",
+                                                    fontSize: "18px",
+                                                    fontFamily: "Times new roman",
+                                                    letterSpacing: "2px",
+                                                }}
+                                            >
+                                                <b>{firstLine}</b>
                                             </div>
 
-                                            <div style={{
-                                                marginLeft: "-145px",
-                                                fontSize: "12px",
-                                                fontFamily: "Arial",
-                                                letterSpacing: '2px'
-                                            }}>
-                                                <b>INSTITUTE OF SCIENCE AND TECHNOLOGY</b>
-                                            </div>
+                                            {secondLine && (
+                                                <div
+                                                    style={{
+                                                        marginLeft: "-145px",
+                                                        fontSize: "18px",
+                                                        fontFamily: "Times new roman",
+                                                        letterSpacing: "2px",
+                                                    }}
+                                                >
+                                                    <b>{secondLine}</b>
+                                                </div>
+                                            )}
 
                                             <div style={{
                                                 marginLeft: "-145px",
@@ -255,8 +373,12 @@ const StudentAdmissionServices = () => {
                                                 letterSpacing: '1px',
                                                 fontWeight: "normal"
                                             }}>
-                                                Nagtahan, Sampaloc, Manila 1008<br />
-                                                Poblacion 5, Congressional Road, General Mariano Alvarez
+                                                {/* ✅ Only dynamic campus address */}
+                                                {campusAddress && (
+                                                    <div style={{ fontSize: "12px", letterSpacing: "1px", }}>
+                                                        {campusAddress}
+                                                    </div>
+                                                )}
                                             </div>
 
                                             <br />
@@ -313,6 +435,7 @@ const StudentAdmissionServices = () => {
                                     textAlign: "left",
                                     tableLayout: "fixed",
                                     fontSize: "12px",
+                                    marginTop: "1px"
                                 }}
                             >
                                 <tbody>
@@ -432,7 +555,7 @@ const StudentAdmissionServices = () => {
                                     margin: "20px auto",
                                     textAlign: "left",
                                     tableLayout: "fixed",
-                                    marginTop: "2px"
+                                    marginTop: "-10px"
                                 }}
                             >
                                 <tbody>

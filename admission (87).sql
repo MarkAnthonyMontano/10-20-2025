@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 14, 2025 at 06:14 PM
+-- Generation Time: Oct 20, 2025 at 03:56 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -49,7 +49,7 @@ INSERT INTO `admission_exam` (`id`, `person_id`, `English`, `Science`, `Filipino
 (555, 2, 44, 31, 23, 21, 49, 34, '1', '2025-09-16'),
 (556, 3, 36, 41, 39, 28, 44, 38, '1', '2025-09-16'),
 (557, 4, 30, 25, 30, 38, 41, 33, '1', '2025-09-16'),
-(558, 5, 41, 43, 27, 37, 48, 39, '1', '2025-09-16'),
+(558, 5, 50, 50, 50, 50, 50, 50, '61', '2025-10-18'),
 (559, 6, 46, 48, 41, 34, 34, 41, '1', '2025-09-16'),
 (560, 7, 46, 25, 24, 37, 47, 36, '1', '2025-09-16'),
 (561, 8, 42, 41, 24, 25, 37, 34, '1', '2025-09-16'),
@@ -105,7 +105,7 @@ INSERT INTO `admission_exam` (`id`, `person_id`, `English`, `Science`, `Filipino
 (611, 58, 47, 42, 27, 23, 48, 37, '1', '2025-09-16'),
 (612, 59, 44, 48, 25, 28, 31, 35, '1', '2025-09-16'),
 (613, 60, 40, 25, 50, 35, 33, 37, '1', '2025-09-16'),
-(614, 61, 50, 50, 50, 50, 50, 50, 'markmontano522@gmail.com', '2025-09-25'),
+(614, 61, 100, 90, 80, 90, 90, 90, '61', '2025-10-20'),
 (615, 62, 30, 30, 30, 31, 38, 32, '1', '2025-09-16'),
 (616, 63, 43, 48, 28, 37, 36, 38, '1', '2025-09-16'),
 (617, 64, 42, 49, 24, 25, 31, 34, '1', '2025-09-16'),
@@ -162,7 +162,7 @@ INSERT INTO `admission_exam` (`id`, `person_id`, `English`, `Science`, `Filipino
 (668, 115, 37, 33, 24, 25, 49, 34, '1', '2025-09-16'),
 (669, 116, 32, 37, 25, 32, 47, 35, '1', '2025-09-16'),
 (670, 117, 50, 35, 40, 21, 48, 39, '1', '2025-09-16'),
-(671, 118, 89, 90, 90, 90, 90, 90, '61', '2025-10-11'),
+(671, 118, 100, 90, 50, 60, 70, 74, '61', '2025-10-18'),
 (672, 119, 46, 43, 28, 43, 38, 40, '1', '2025-09-16'),
 (673, 120, 42, 27, 34, 28, 42, 35, '1', '2025-09-16'),
 (674, 121, 48, 47, 24, 42, 50, 42, '1', '2025-09-16'),
@@ -250,7 +250,8 @@ INSERT INTO `admission_exam` (`id`, `person_id`, `English`, `Science`, `Filipino
 (3106, 309, 50, 30, 30, 50, 50, 42, 'markmontano522@gmail.com', '2025-09-25'),
 (3130, 312, 100, 90, 100, 95, 100, 97, 'markmontano522@gmail.com', '2025-09-17'),
 (3344, 313, 100, 90, 99, 95, 93, 95, 'markmontano522@gmail.com', '2025-09-17'),
-(3630, 323, 90, 100, 50, 90, 50, 76, '61', '2025-10-01');
+(3630, 323, 100, 96, 95, 100, 80, 94, '61', '2025-10-18'),
+(3662, 332, 100, 100, 95, 100, 96, 98, '61', '2025-10-20');
 
 -- --------------------------------------------------------
 
@@ -520,7 +521,33 @@ INSERT INTO `applicant_numbering_table` (`applicant_number`, `person_id`, `qr_co
 ('2025100220', 329, '2025100220_qrcode.png'),
 ('2025100221', 330, '2025100221_qrcode.png'),
 ('2025100222', 331, '2025100222_qrcode.png'),
-('2025100223', 332, '2025100223_qrcode.png');
+('2025100223', 332, '2025100223_qrcode.png'),
+('2025100224', 333, '2025100224_qrcode.png'),
+('2025100225', 334, '2025100225_qrcode.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `company_settings`
+--
+
+CREATE TABLE `company_settings` (
+  `id` int(11) NOT NULL,
+  `company_name` varchar(255) DEFAULT NULL,
+  `header_color` varchar(20) DEFAULT '#ffffff',
+  `footer_text` text DEFAULT NULL,
+  `footer_color` varchar(20) DEFAULT '#ffffff',
+  `logo_url` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `company_settings`
+--
+
+INSERT INTO `company_settings` (`id`, `company_name`, `header_color`, `footer_text`, `footer_color`, `logo_url`, `created_at`, `updated_at`) VALUES
+(1, 'Eulogio \"Amang\" Rodriguez Institute Science and Technology ', '#8b2323', '  © 2025 Eulogio \"Amang\" Rodriguez Institute of Science and Technology - Manila Campus', '#8b2323', '/uploads/1760773065164.png', '2025-10-15 01:27:38', '2025-10-18 07:37:46');
 
 -- --------------------------------------------------------
 
@@ -792,7 +819,7 @@ INSERT INTO `exam_applicants` (`id`, `schedule_id`, `applicant_id`, `email_sent`
 (319, 23, '2025100201', 1),
 (320, 21, '2025100204', 1),
 (322, 23, '2025100205', 1),
-(323, NULL, '2025100061', 0),
+(323, 23, '2025100061', 1),
 (324, NULL, '2025100206', 0),
 (325, 23, '2025100214', 1),
 (326, 23, '2025100218', 1),
@@ -1039,7 +1066,7 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (195, NULL, '2025100195', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (196, NULL, '2025100196', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (197, NULL, '2025100197', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
-(198, 3, '2025100198', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
+(198, 3, '2025100198', 1, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (199, NULL, '2025100199', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (200, NULL, '2025100200', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
 (201, NULL, '2025100201', 0, 'Waiting List', 0, '2025-09-17 05:47:54'),
@@ -1060,7 +1087,9 @@ INSERT INTO `interview_applicants` (`id`, `schedule_id`, `applicant_id`, `email_
 (216, NULL, '2025100220', 0, 'Waiting List', 0, '2025-10-03 07:43:00'),
 (217, 3, '2025100221', 0, 'Waiting List', 0, '2025-10-07 06:53:10'),
 (218, NULL, '2025100222', 0, 'Waiting List', 0, '2025-10-07 07:31:55'),
-(219, NULL, '2025100223', 0, 'Waiting List', 0, '2025-10-09 23:32:51');
+(219, NULL, '2025100223', 0, 'Waiting List', 0, '2025-10-09 23:32:51'),
+(220, NULL, '2025100224', 0, 'Waiting List', 0, '2025-10-20 00:55:31'),
+(221, NULL, '2025100225', 0, 'Waiting List', 0, '2025-10-20 01:21:38');
 
 -- --------------------------------------------------------
 
@@ -1088,6 +1117,85 @@ INSERT INTO `interview_exam_schedule` (`schedule_id`, `day_description`, `buildi
 (1, 'Monday', 'MIS Building', 'CSS 202', '10:00:00', '12:00:00', 'Dhani San Jose', '2025-09-08 11:27:55', 40),
 (2, 'Monday', 'MIS Building', 'CCS 203', '07:00:00', '21:00:00', 'James Bungay', '2025-09-08 17:58:28', 40),
 (3, '09/11/2025', 'MIS Building', 'CSS 202', '13:00:00', '15:00:00', 'Jovel Advincula', '2025-09-11 05:57:26', 40);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_requirements`
+--
+
+CREATE TABLE `medical_requirements` (
+  `id` int(11) NOT NULL,
+  `person_id` int(11) NOT NULL,
+  `applicant_number` varchar(50) DEFAULT NULL,
+  `age_onset` varchar(50) DEFAULT NULL,
+  `genital_enlargement` varchar(50) DEFAULT NULL,
+  `pubic_hair` varchar(50) DEFAULT NULL,
+  `height` varchar(50) DEFAULT NULL,
+  `weight` varchar(50) DEFAULT NULL,
+  `bmi` varchar(50) DEFAULT NULL,
+  `interpretation` varchar(100) DEFAULT NULL,
+  `heart_rate` varchar(50) DEFAULT NULL,
+  `respiratory_rate` varchar(50) DEFAULT NULL,
+  `o2_saturation` varchar(50) DEFAULT NULL,
+  `blood_pressure` varchar(50) DEFAULT NULL,
+  `vision_acuity` varchar(100) DEFAULT NULL,
+  `general_survey` varchar(255) DEFAULT NULL,
+  `skin` varchar(255) DEFAULT NULL,
+  `eyes` varchar(255) DEFAULT NULL,
+  `ent` varchar(255) DEFAULT NULL,
+  `neck` varchar(255) DEFAULT NULL,
+  `heart` varchar(255) DEFAULT NULL,
+  `chest_lungs` varchar(255) DEFAULT NULL,
+  `abdomen` varchar(255) DEFAULT NULL,
+  `musculoskeletal` varchar(255) DEFAULT NULL,
+  `breast_exam` varchar(255) DEFAULT NULL,
+  `genitalia_smr` varchar(255) DEFAULT NULL,
+  `penis` varchar(255) DEFAULT NULL,
+  `dental_general_condition` varchar(100) DEFAULT NULL,
+  `dental_good_hygiene` tinyint(1) DEFAULT 0,
+  `dental_presence_of_calculus_plaque` tinyint(1) DEFAULT 0,
+  `dental_gingivitis` tinyint(1) DEFAULT 0,
+  `dental_denture_wearer_up` tinyint(1) DEFAULT 0,
+  `dental_denture_wearer_down` tinyint(1) DEFAULT 0,
+  `dental_with_braces_up` tinyint(1) DEFAULT 0,
+  `dental_with_braces_down` tinyint(1) DEFAULT 0,
+  `dental_with_oral_hygiene_reliner` tinyint(1) DEFAULT 0,
+  `dental_diabetes` tinyint(1) DEFAULT 0,
+  `dental_hypertension` tinyint(1) DEFAULT 0,
+  `dental_allergies` tinyint(1) DEFAULT 0,
+  `dental_heart_disease` tinyint(1) DEFAULT 0,
+  `dental_epilepsy` tinyint(1) DEFAULT 0,
+  `dental_mental_illness` tinyint(1) DEFAULT 0,
+  `dental_clotting_disorder` tinyint(1) DEFAULT 0,
+  `dental_upper_right` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_upper_right`)),
+  `dental_upper_left` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_upper_left`)),
+  `dental_lower_right` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_lower_right`)),
+  `dental_lower_left` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dental_lower_left`)),
+  `pne_mental_status_check` tinyint(1) DEFAULT 0,
+  `pne_mental_status_text` varchar(255) DEFAULT NULL,
+  `pne_sensory_check` tinyint(1) DEFAULT 0,
+  `pne_sensory_text` varchar(255) DEFAULT NULL,
+  `pne_cranial_nerve_check` tinyint(1) DEFAULT 0,
+  `pne_cranial_nerve_text` varchar(255) DEFAULT NULL,
+  `pne_cerebellar_check` tinyint(1) DEFAULT 0,
+  `pne_cerebellar_text` varchar(255) DEFAULT NULL,
+  `pne_motor_check` tinyint(1) DEFAULT 0,
+  `pne_motor_text` varchar(255) DEFAULT NULL,
+  `pne_reflexes_check` tinyint(1) DEFAULT 0,
+  `pne_reflexes_text` varchar(255) DEFAULT NULL,
+  `pne_findings_psychological` text DEFAULT NULL,
+  `pne_recommendations` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `medical_requirements`
+--
+
+INSERT INTO `medical_requirements` (`id`, `person_id`, `applicant_number`, `age_onset`, `genital_enlargement`, `pubic_hair`, `height`, `weight`, `bmi`, `interpretation`, `heart_rate`, `respiratory_rate`, `o2_saturation`, `blood_pressure`, `vision_acuity`, `general_survey`, `skin`, `eyes`, `ent`, `neck`, `heart`, `chest_lungs`, `abdomen`, `musculoskeletal`, `breast_exam`, `genitalia_smr`, `penis`, `dental_general_condition`, `dental_good_hygiene`, `dental_presence_of_calculus_plaque`, `dental_gingivitis`, `dental_denture_wearer_up`, `dental_denture_wearer_down`, `dental_with_braces_up`, `dental_with_braces_down`, `dental_with_oral_hygiene_reliner`, `dental_diabetes`, `dental_hypertension`, `dental_allergies`, `dental_heart_disease`, `dental_epilepsy`, `dental_mental_illness`, `dental_clotting_disorder`, `dental_upper_right`, `dental_upper_left`, `dental_lower_right`, `dental_lower_left`, `pne_mental_status_check`, `pne_mental_status_text`, `pne_sensory_check`, `pne_sensory_text`, `pne_cranial_nerve_check`, `pne_cranial_nerve_text`, `pne_cerebellar_check`, `pne_cerebellar_text`, `pne_motor_check`, `pne_motor_text`, `pne_reflexes_check`, `pne_reflexes_text`, `pne_findings_psychological`, `pne_recommendations`, `created_at`, `updated_at`) VALUES
+(3, 0, '2025100001', '', '', '', '165', '56', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', NULL, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '[\"Normal\",\"Normal\",\"With Caries\",\"With Caries\",\"Pontic\",\"Other Resto Mat\",\"Other Resto Mat\",\"FT\"]', '[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]', '[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]', '[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]', 1, 'bad eyesight', 1, NULL, 1, NULL, 1, NULL, 1, NULL, 1, NULL, 'Ongoing', NULL, '2025-10-10 13:51:30', '2025-10-15 04:08:29');
 
 -- --------------------------------------------------------
 
@@ -1878,7 +1986,142 @@ INSERT INTO `notifications` (`id`, `type`, `message`, `applicant_number`, `actor
 (797, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:12:27'),
 (798, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:12:27'),
 (799, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:12:55'),
-(800, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:12:55');
+(800, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:12:55'),
+(801, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:15:50'),
+(802, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:15:50'),
+(803, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:15:59'),
+(804, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:00'),
+(805, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:11'),
+(806, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:12'),
+(807, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:24'),
+(808, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:24'),
+(809, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:30'),
+(810, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:16:30'),
+(811, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:17:57'),
+(812, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 00:17:58'),
+(813, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 13:26:41'),
+(814, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 13:26:41'),
+(815, 'update', '📝 Qualifying Exam Result: 1 updated for Applicant #2025100198', '2025100198', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 13:33:31'),
+(816, 'update', '📝 Qualifying Exam Result: 10 updated for Applicant #2025100198', '2025100198', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 13:33:31'),
+(817, 'update', '📝 Qualifying Exam Result: 100 updated for Applicant #2025100198', '2025100198', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-15 13:33:31'),
+(818, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-16 08:38:57'),
+(819, 'update', '✏️ Document status for Applicant #2025100061 set to \"Documents Verified & ECAT\"', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-16 08:38:58'),
+(820, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-16 19:55:25'),
+(821, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-16 19:55:25'),
+(822, 'update', '📝 Entrance Exam updated (English) for Applicant #2025100118', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:09:41'),
+(823, 'update', '📝 Entrance Exam updated (Filipino) for Applicant #2025100118', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:09:45'),
+(824, 'update', '📝 Entrance Exam updated (Filipino, Math) for Applicant #2025100118', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:09:45'),
+(825, 'update', '📝 Entrance Exam updated (Abstract) for Applicant #2025100118', '2025100118', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:09:47'),
+(826, 'update', '📝 Entrance Exam updated (English) for Applicant #2025100005', '2025100005', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:14:56'),
+(827, 'update', '📝 Entrance Exam updated (Science) for Applicant #2025100005', '2025100005', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:14:57'),
+(828, 'update', '📝 Entrance Exam updated (Filipino) for Applicant #2025100005', '2025100005', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:14:57'),
+(829, 'update', '📝 Entrance Exam updated (Math) for Applicant #2025100005', '2025100005', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:14:59'),
+(830, 'update', '📝 Entrance Exam updated (Abstract) for Applicant #2025100005', '2025100005', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:15:00'),
+(831, 'update', '📝 Entrance Exam updated (English: 90 → 100) for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:17:07'),
+(832, 'update', '📝 Entrance Exam updated (Science: 100 → 96) for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:17:07'),
+(833, 'update', '📝 Entrance Exam updated (Filipino: 50 → 95) for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:17:09'),
+(834, 'update', '📝 Entrance Exam updated (Math: 90 → 100) for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:17:09'),
+(835, 'update', '📝 Entrance Exam updated (Abstract: 50 → 80) for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-18 09:17:12'),
+(836, 'update', '📝 Qualifying Exam Result: 9 | Interview Result: 0 updated for Applicant #2025100040', '2025100040', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:20:34'),
+(837, 'update', '📝 Qualifying Exam Result: 90 | Interview Result: 0 updated for Applicant #2025100040', '2025100040', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:20:34'),
+(838, 'update', '📝 Interview Result: 9 updated for Applicant #2025100040', '2025100040', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:20:34'),
+(839, 'update', '📝 Interview Result: 98 updated for Applicant #2025100040', '2025100040', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:20:36'),
+(840, 'update', '📝 Qualifying Exam Result: 1 updated for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:22:59'),
+(841, 'update', '📝 Qualifying Exam Result: 10 updated for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:22:59'),
+(842, 'update', '📝 Qualifying Exam Result: 100 updated for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:22:59'),
+(843, 'update', '📝 Interview Result: 9 updated for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:23:01'),
+(844, 'update', '📝 Interview Result: 99 updated for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 09:23:01'),
+(845, 'update', '📝 Interview Result updated (99 → 98) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-18 09:24:59'),
+(846, 'update', '📝 Interview Result updated (98 → 97) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-18 09:25:01'),
+(847, 'update', '📝 Qualifying Exam Result updated (100 → 99) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM', '2025-10-18 09:25:02'),
+(848, 'update', '📝 Qualifying Exam Result updated (99 → 5) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:26:52'),
+(849, 'update', '📝 Qualifying Exam Result updated (5 → 50) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:26:53'),
+(850, 'update', '📝 Interview Result updated (97 → 5) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:26:53'),
+(851, 'update', '📝 Interview Result updated (5 → 50) for Applicant #2025100061', '2025100061', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:26:54'),
+(852, 'update', '📝 Qualifying Exam Result updated (0 → 10) for Applicant #2025100182', '2025100182', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:27:55'),
+(853, 'update', '📝 Interview Result updated (0 → 0) for Applicant #2025100182', '2025100182', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:27:55'),
+(854, 'update', '📝 Qualifying Exam Result updated (10 → 100) for Applicant #2025100182', '2025100182', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:27:55'),
+(855, 'update', '📝 Interview Result updated (0 → 9) for Applicant #2025100182', '2025100182', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:27:56'),
+(856, 'update', '📝 Interview Result updated (9 → 90) for Applicant #2025100182', '2025100182', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:27:56'),
+(857, 'update', '📝 Qualifying Exam Result: 0 → 0 | Interview Result: 0 → 9 updated for Applicant #2025100005', '2025100005', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:29:20'),
+(858, 'update', '📝 Interview Result: 9 → 90 updated for Applicant #2025100005', '2025100005', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:29:20'),
+(859, 'update', '📝 Qualifying Exam Result: 0 → 50 updated for Applicant #2025100005', '2025100005', 'earistmis@gmail.com', 'SYSTEM - earistmis@gmail.com', '2025-10-18 09:29:24'),
+(860, 'update', '📝 Qualifying Exam Result updated (0 → 50) for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:30:48'),
+(861, 'update', '📝 Interview Result updated (0 → 0) for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:30:48'),
+(862, 'update', '📝 Interview Result updated (0 → 9) for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:30:49'),
+(863, 'update', '📝 Interview Result updated (9 → 90) for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:30:49'),
+(864, 'update', '📝 Qualifying Exam Result: 50 → 9 updated for Applicant #2025100206', '2025100206', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:34:28'),
+(865, 'update', '📝 Qualifying Exam Result: 9 → 90 updated for Applicant #2025100206', '2025100206', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:34:28'),
+(866, 'update', '📝 Interview Result: 45 → 9 updated for Applicant #2025100206', '2025100206', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:34:28'),
+(867, 'update', '📝 Interview Result: 9 → 90 updated for Applicant #2025100206', '2025100206', 'system@earist.edu.ph', 'SYSTEM', '2025-10-18 09:34:28'),
+(868, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 13:59:06'),
+(869, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-18 13:59:06'),
+(870, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 13:59:11'),
+(871, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 13:59:36'),
+(872, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-18 14:03:36'),
+(873, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 14:03:36'),
+(874, 'update', '✏️ Document status for Applicant #2025100221 set to \"On Process\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 14:03:42'),
+(875, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 14:03:45'),
+(876, 'update', '✏️ Document status for Applicant #2025100221 set to \"Disapproved / Program Closed\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 14:03:56'),
+(877, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 14:04:08'),
+(878, 'update', '✏️ Document status for Applicant #2025100221 set to \"Documents Verified & ECAT\"', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-18 14:19:47'),
+(879, 'submit', '✅ Applicant #2025100225 - Montano, Mark Anthony P. submitted their form.', '2025100225', NULL, NULL, '2025-10-20 09:27:14'),
+(880, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-20 11:17:15'),
+(881, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-20 11:17:19'),
+(882, 'update', '✏️ Document status for Applicant #2025100220 set to \"On Process\"', '2025100220', NULL, 'Unknown - System', '2025-10-20 11:17:20'),
+(883, 'email', '📧 Exam schedule email sent for Applicant #2025100218 (Schedule #23)', '2025100218', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:38'),
+(884, 'email', '📧 Exam schedule email sent for Applicant #2025100201 (Schedule #23)', '2025100201', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:38'),
+(885, 'email', '📧 Exam schedule email sent for Applicant #2025100214 (Schedule #23)', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:38'),
+(886, 'email', '📧 Exam schedule email sent for Applicant #2025100061 (Schedule #23)', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:38'),
+(887, 'email', '📧 Exam schedule email sent for Applicant #2025100205 (Schedule #23)', '2025100205', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:39'),
+(888, 'email', '📧 Exam schedule email sent for Applicant #2025100223 (Schedule #23)', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:42'),
+(889, 'email', '📧 Exam schedule email sent for Applicant #2025100220 (Schedule #23)', '2025100220', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:42'),
+(890, 'email', '📧 Exam schedule email sent for Applicant #2025100221 (Schedule #23)', '2025100221', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:42'),
+(891, 'email', '📧 Exam schedule email sent for Applicant #2025100203 (Schedule #23)', '2025100203', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:17:42'),
+(892, 'update', '📝 Entrance Exam updated (English: 50 → 100) for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-20 11:19:23'),
+(893, 'update', '📝 Entrance Exam updated (Science: 50 → 90) for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-20 11:19:23'),
+(894, 'update', '📝 Entrance Exam updated (Filipino: 50 → 80) for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-20 11:19:26'),
+(895, 'update', '📝 Entrance Exam updated (Math: 50 → 90) for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-20 11:19:28'),
+(896, 'update', '📝 Entrance Exam updated (Abstract: 50 → 90) for Applicant #2025100061', '2025100061', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-20 11:19:30'),
+(897, 'update', '📝 Entrance Exam updated (Science: 0 → 100) for Applicant #2025100223', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-20 11:21:14'),
+(898, 'update', '📝 Entrance Exam updated (Filipino: 0 → 95) for Applicant #2025100223', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-20 11:21:15'),
+(899, 'update', '📝 Entrance Exam updated (Math: 0 → 100) for Applicant #2025100223', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-20 11:21:16'),
+(900, 'update', '📝 Entrance Exam updated (Abstract: 0 → 96) for Applicant #2025100223', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-20 11:21:18'),
+(901, 'email', '📧 Interview schedule email sent for Applicant #2025100198 (Schedule #3)', '2025100198', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido', '2025-10-20 11:22:05'),
+(902, 'update', '📝 Qualifying Exam Result: 100 → 1 updated for Applicant #2025100205', '2025100205', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:25:42'),
+(903, 'update', '📝 Qualifying Exam Result: 1 → 10 updated for Applicant #2025100205', '2025100205', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:25:42'),
+(904, 'update', '📝 Qualifying Exam Result: 10 → 100 updated for Applicant #2025100205', '2025100205', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:25:42'),
+(905, 'update', '📝 Interview Result: 98 → 9 updated for Applicant #2025100205', '2025100205', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:25:43'),
+(906, 'update', '📝 Interview Result: 9 → 99 updated for Applicant #2025100205', '2025100205', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:25:43'),
+(907, 'update', '📝 Qualifying Exam Result: 0 → 10 | Interview Result: 0 → 0 updated for Applicant #2025100218', '2025100218', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:33:45'),
+(908, 'update', '📝 Qualifying Exam Result: 10 → 100 updated for Applicant #2025100218', '2025100218', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:33:45'),
+(909, 'update', '📝 Interview Result: 0 → 9 updated for Applicant #2025100218', '2025100218', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:33:46'),
+(910, 'update', '📝 Interview Result: 9 → 90 updated for Applicant #2025100218', '2025100218', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:33:46'),
+(911, 'submit_medical', '✅ Medical submitted (Applicant #2025100223 - Montano, Bago P.)', '2025100223', 'markmontano522@gmail.com', 'REGISTRAR', '2025-10-20 11:41:51'),
+(912, 'update', '📝 Qualifying Exam Result: 90 → 0 updated for Applicant #2025100204', '2025100204', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:45:26'),
+(913, 'update', '📝 Qualifying Exam Result: 90 → 10 updated for Applicant #2025100204', '2025100204', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:45:26');
+INSERT INTO `notifications` (`id`, `type`, `message`, `applicant_number`, `actor_email`, `actor_name`, `timestamp`) VALUES
+(914, 'update', '📝 Qualifying Exam Result: 10 → 100 updated for Applicant #2025100204', '2025100204', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:45:26'),
+(915, 'update', '📝 Interview Result: 50 → 9 updated for Applicant #2025100204', '2025100204', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:45:27'),
+(916, 'update', '📝 Interview Result: 9 → 90 updated for Applicant #2025100204', '2025100204', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:45:28'),
+(917, 'update', '📝 Qualifying Exam Result: 50 → 8 updated for Applicant #2025100061', '2025100061', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:46:06'),
+(918, 'update', '📝 Interview Result: 50 → 8 updated for Applicant #2025100061', '2025100061', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:46:06'),
+(919, 'update', '📝 Qualifying Exam Result: 50 → 80 updated for Applicant #2025100061', '2025100061', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:46:06'),
+(920, 'update', '📝 Interview Result: 80 → 8 updated for Applicant #2025100061', '2025100061', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:46:07'),
+(921, 'update', '📝 Interview Result: 8 → 85 updated for Applicant #2025100061', '2025100061', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:46:09'),
+(922, 'update', '📝 Qualifying Exam Result: 50 → 7 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:47:38'),
+(923, 'update', '📝 Qualifying Exam Result: 7 → 70 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:47:38'),
+(924, 'update', '📝 Interview Result: 90 → 7 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:47:40'),
+(925, 'update', '📝 Interview Result: 7 → 79 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:47:41'),
+(926, 'update', '📝 Interview Result: 79 → 790 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:47:41'),
+(927, 'update', '📝 Interview Result: 790 → 79 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:47:42'),
+(928, 'update', '📝 Qualifying Exam Result: 70 → 60 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:49:11'),
+(929, 'update', '📝 Interview Result: 79 → 7 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:49:13'),
+(930, 'update', '📝 Interview Result: 7 → 75 updated for Applicant #2025100214', '2025100214', 'system@earist.edu.ph', 'SYSTEM', '2025-10-20 11:49:13'),
+(931, 'update', '📝 Qualifying Exam Result: 60 → 4 updated for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:51:29'),
+(932, 'update', '📝 Qualifying Exam Result: 60 → 40 updated for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:51:29'),
+(933, 'update', '📝 Qualifying Exam Result: 4 → 40 | Interview Result: 75 → 4 updated for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:51:29'),
+(934, 'update', '📝 Interview Result: 4 → 40 updated for Applicant #2025100214', '2025100214', 'markmontano522@gmail.com', 'REGISTRAR (224-06342M) - Montano, Mark Anthony Placido - markmontano522@gmail.com', '2025-10-20 11:51:30');
 
 -- --------------------------------------------------------
 
@@ -1910,7 +2153,7 @@ INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_stat
 (2, 2, 2025100002, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
 (3, 3, 2025100003, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
 (4, 4, 2025100004, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
-(5, 5, 2025100005, NULL, NULL, NULL, NULL, NULL, 93, NULL, NULL, NULL),
+(5, 5, 2025100005, NULL, NULL, NULL, NULL, NULL, 70, NULL, 50, 90),
 (6, 6, 2025100006, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
 (7, 7, 2025100007, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
 (8, 8, 2025100008, NULL, NULL, NULL, NULL, NULL, 83, NULL, NULL, NULL),
@@ -1945,7 +2188,7 @@ INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_stat
 (37, 37, 2025100037, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
 (38, 38, 2025100038, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
 (39, 39, 2025100039, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
-(40, 40, 2025100040, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
+(40, 40, 2025100040, NULL, NULL, NULL, NULL, NULL, 94, NULL, 90, 98),
 (41, 41, 2025100041, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
 (42, 42, 2025100042, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
 (43, 43, 2025100043, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
@@ -1966,7 +2209,7 @@ INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_stat
 (58, 58, 2025100058, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
 (59, 59, 2025100059, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
 (60, 60, 2025100060, NULL, NULL, NULL, NULL, NULL, 95, NULL, NULL, NULL),
-(61, 61, 2025100061, NULL, NULL, NULL, NULL, NULL, 100, NULL, 99, 100),
+(61, 61, 2025100061, 1, NULL, NULL, NULL, NULL, 83, NULL, 80, 85),
 (62, 62, 2025100062, NULL, NULL, NULL, NULL, NULL, 85, NULL, NULL, NULL),
 (63, 63, 2025100063, NULL, NULL, NULL, NULL, NULL, 92, NULL, NULL, NULL),
 (64, 64, 2025100064, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
@@ -2087,7 +2330,7 @@ INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_stat
 (179, 179, 2025100179, NULL, NULL, NULL, NULL, NULL, 94, NULL, NULL, NULL),
 (180, 180, 2025100180, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
 (181, 181, 2025100181, NULL, NULL, NULL, NULL, NULL, 87, NULL, NULL, NULL),
-(182, 182, 2025100182, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
+(182, 182, 2025100182, NULL, NULL, NULL, NULL, NULL, 95, NULL, 100, 90),
 (183, 183, 2025100183, NULL, NULL, NULL, NULL, NULL, 91, NULL, NULL, NULL),
 (184, 184, 2025100184, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
 (185, 185, 2025100185, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
@@ -2103,15 +2346,15 @@ INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_stat
 (195, 195, 2025100195, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
 (196, 196, 2025100196, NULL, NULL, NULL, NULL, NULL, 86, NULL, NULL, NULL),
 (197, 197, 2025100197, NULL, NULL, NULL, NULL, NULL, 88, NULL, NULL, NULL),
-(198, 198, 2025100198, NULL, NULL, NULL, NULL, NULL, 70, NULL, 90, 50),
+(198, 198, 2025100198, NULL, NULL, NULL, NULL, NULL, 75, NULL, 100, 50),
 (199, 199, 2025100199, NULL, NULL, NULL, NULL, NULL, 90, NULL, NULL, NULL),
 (200, 200, 2025100200, NULL, NULL, NULL, NULL, NULL, 89, NULL, NULL, NULL),
-(1402, 307, 2025100201, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(1402, 307, 2025100201, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (1603, 308, 2025100202, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(1604, 309, 2025100203, NULL, NULL, NULL, NULL, NULL, 75, NULL, 100, 50),
-(1605, 310, 2025100204, NULL, NULL, NULL, NULL, NULL, 70, NULL, 90, 50),
-(1606, 312, 2025100205, NULL, NULL, NULL, NULL, 0, 99, 0, 100, 98),
-(1607, 313, 2025100206, NULL, NULL, 0, 0, 0, 48, 0, 50, 45),
+(1604, 309, 2025100203, 1, NULL, NULL, NULL, NULL, 75, NULL, 100, 50),
+(1605, 310, 2025100204, NULL, NULL, NULL, NULL, NULL, 95, NULL, 100, 90),
+(1606, 312, 2025100205, 1, NULL, NULL, NULL, 0, 100, 0, 100, 99),
+(1607, 313, 2025100206, NULL, NULL, 0, 0, 0, 90, 0, 90, 90),
 (1608, 314, 2025100207, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
 (1609, 315, 2025100208, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
 (1610, 316, 2025100209, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
@@ -2119,15 +2362,17 @@ INSERT INTO `person_status_table` (`id`, `person_id`, `applicant_id`, `exam_stat
 (1613, 318, 2025100211, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
 (1614, 319, 2025100212, NULL, NULL, 0, 0, 0, 0, 0, NULL, NULL),
 (1615, 322, 2025100213, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
-(1616, 323, 2025100214, NULL, 0, 0, 0, 0, 100, 0, NULL, NULL),
+(1616, 323, 2025100214, 1, 0, 0, 0, 0, 40, 0, 40, 40),
 (1617, 325, 2025100216, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
 (1618, 326, 2025100217, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
-(1619, 327, 2025100218, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1619, 327, 2025100218, 1, 0, 0, 0, 0, 95, 0, 100, 90),
 (1620, 328, 2025100219, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
-(1621, 329, 2025100220, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
-(1622, 330, 2025100221, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1621, 329, 2025100220, 1, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1622, 330, 2025100221, 1, 0, 0, 0, 0, 0, 0, NULL, NULL),
 (1623, 331, 2025100222, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL),
-(1624, 332, 2025100223, NULL, 0, 0, 0, 0, 0, 0, NULL, NULL);
+(1624, 332, 2025100223, 1, 0, 0, 0, 0, 0, 0, NULL, NULL),
+(1635, 333, 2025100224, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+(1636, 334, 2025100225, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -2291,7 +2536,7 @@ CREATE TABLE `person_table` (
 --
 
 INSERT INTO `person_table` (`person_id`, `profile_img`, `campus`, `academicProgram`, `classifiedAs`, `applyingAs`, `program`, `program2`, `program3`, `yearLevel`, `last_name`, `first_name`, `middle_name`, `extension`, `nickname`, `height`, `weight`, `lrnNumber`, `nolrnNumber`, `gender`, `pwdMember`, `pwdType`, `pwdId`, `birthOfDate`, `age`, `birthPlace`, `languageDialectSpoken`, `citizenship`, `religion`, `civilStatus`, `tribeEthnicGroup`, `cellphoneNumber`, `emailAddress`, `presentStreet`, `presentBarangay`, `presentZipCode`, `presentRegion`, `presentProvince`, `presentMunicipality`, `presentDswdHouseholdNumber`, `sameAsPresentAddress`, `permanentStreet`, `permanentBarangay`, `permanentZipCode`, `permanentRegion`, `permanentProvince`, `permanentMunicipality`, `permanentDswdHouseholdNumber`, `solo_parent`, `father_deceased`, `father_family_name`, `father_given_name`, `father_middle_name`, `father_ext`, `father_nickname`, `father_education`, `father_education_level`, `father_last_school`, `father_course`, `father_year_graduated`, `father_school_address`, `father_contact`, `father_occupation`, `father_employer`, `father_income`, `father_email`, `mother_deceased`, `mother_family_name`, `mother_given_name`, `mother_middle_name`, `mother_ext`, `mother_nickname`, `mother_education`, `mother_education_level`, `mother_last_school`, `mother_course`, `mother_year_graduated`, `mother_school_address`, `mother_contact`, `mother_occupation`, `mother_employer`, `mother_income`, `mother_email`, `guardian`, `guardian_family_name`, `guardian_given_name`, `guardian_middle_name`, `guardian_ext`, `guardian_nickname`, `guardian_address`, `guardian_contact`, `guardian_email`, `annual_income`, `schoolLevel`, `schoolLastAttended`, `schoolAddress`, `courseProgram`, `honor`, `generalAverage`, `yearGraduated`, `schoolLevel1`, `schoolLastAttended1`, `schoolAddress1`, `courseProgram1`, `honor1`, `generalAverage1`, `yearGraduated1`, `strand`, `cough`, `colds`, `fever`, `asthma`, `faintingSpells`, `heartDisease`, `tuberculosis`, `frequentHeadaches`, `hernia`, `chronicCough`, `headNeckInjury`, `hiv`, `highBloodPressure`, `diabetesMellitus`, `allergies`, `cancer`, `smokingCigarette`, `alcoholDrinking`, `hospitalized`, `hospitalizationDetails`, `medications`, `hadCovid`, `covidDate`, `vaccine1Brand`, `vaccine1Date`, `vaccine2Brand`, `vaccine2Date`, `booster1Brand`, `booster1Date`, `booster2Brand`, `booster2Date`, `chestXray`, `cbc`, `urinalysis`, `otherworkups`, `symptomsToday`, `remarks`, `termsOfAgreement`, `created_at`, `current_step`) VALUES
-(1, '2025100001_1by1_2025.jpg', 1, 'Techvoc', 'Freshman (First Year)', 'Master Degree Graduate', '1', '11', '14', 'First Year', 'Montaño', 'Mark Anthony', 'Placido', '', 'Johnny', '5\'11', '65kg', 'No LRN Number', 0, 0, 0, '', '', '2005-10-12', 19, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Born Again', 'Single', 'Agta', '09171234567999999', 'markmontano999@gmail.com', '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, 0, 'Doe Sr.', 'Jonathan', 'Smiths', 'III', 'Jon', 0, '', '', '', '', '', '09181234567', 'Engineer', 'ABC Corp', '50000', 'jon.doe@abc.com', 0, 'Jane', 'Mary', 'Anne', '', 'Janey', 0, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '100000', 'jane.doe@xyz.com', 'StepFather', 'Parker', 'Ben', 'Jose', 'IV', 'Benny', '789 Recto Av', '09192233445', '', '135,000 to 250,000', 'Senior High School', 'CGEAHS', 'Pasig City', 'STEM', 'With Honors', 92.50, 2022, 'Senior High School', 'CGEAHS', 'Rizal High School', 'Rizal High School', '0', 66.00, 0, 'Information and Communications Technology (ICT)', 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 'Wala ngani', 'Vitamins C', 1, '2022-02-11', 'Pfizer', '2022-03-14', 'Pfizer', '2022-04-13', 'Moderna', '2022-07-14', 'Pfizer', '2023-01-14', 'Normal', 'Normal', 'Normal', 'Normal', 1, 'Fit to enroll', 1, '2024-11-08', 1),
+(1, '2025100001_1by1_2025.jpg', 1, 'Techvoc', 'Freshman (First Year)', 'Master Degree Graduate', '1', '11', '14', 'First Year', 'Montaño', 'Mark Anthony', 'Placido', '', 'Johnny', '5\'11', '65kg', '123456789012', 0, 0, 0, '', '', '2005-10-12', 19, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Born Again', 'Single', 'Agta', '09171234567999999', 'markmontano999@gmail.com', '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, '19 G Dona Yayang Street ', 'Libis', '1000', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Quezon City', 'DSWD123456', 0, 0, 'Doe Sr.', 'Jonathan', 'Smiths', 'III', 'Jon', 0, '', '', '', '', '', '09181234567', 'Engineer', 'ABC Corp', '50000', 'jon.doe@abc.com', 0, 'Jane', 'Mary', 'Anne', '', 'Janey', 0, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '100000', 'jane.doe@xyz.com', 'StepFather', 'Parker', 'Ben', 'Jose', 'IV', 'Benny', '789 Recto Av', '09192233445', '', '135,000 to 250,000', 'Senior High School', 'CGEAHS', 'Pasig City', 'STEM', 'With Honors', 92.50, 2022, 'Senior High School', 'CGEAHS', 'Rizal High School', 'Rizal High School', '0', 66.00, 0, 'Information and Communications Technology (ICT)', 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 'Wala ngani', 'Vitamins C', 1, '2022-02-11', 'Pfizer', '2022-03-14', 'Pfizer', '2022-04-13', 'Moderna', '2022-07-14', 'Pfizer', '2023-01-14', 'Normal', 'Normal', 'Normal', 'Normal', 1, 'Fit to enroll', 1, '2024-11-08', 1),
 (2, '3_1by1_2025.jpg', 1, 'Techvoc', 'Freshman (First Year)', 'Senior High School Graduate', '38', '4', '3', 'Second  Year', 'Emily', 'Johnson', 'Grace', '', 'MARK', '5\'11', '65', '123456789012', 0, 0, 0, '', '', '2003-06-26', 21, 'Manila, Philippines', 'Tagalog, English', 'ALGERIAN', 'Iglesia Ni Cristo', 'Single', 'Cebuano', '09953242510', 'emily.johnson2@example.com', '19 G Dona yayang Street Libis', 'Pag-asa', '4100', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'City Of Mandaluyong', 'DSWD123456', 0, '19 G Dona yayang Street Libis', 'Malipayon', '4100', 'Region X (Northern Mindanao)', 'Bukidnon', 'Pangantucan', 'DSWD123456', 0, 0, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 0, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'fgdsgfasftrasf', '', '', '', 0.00, 0, '', '', '', '', '', 83.00, 0, '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 0, '2024-12-10', 1),
 (60, NULL, 0, NULL, NULL, NULL, '31', NULL, NULL, NULL, 'Bell', 'Evelyn', 'Faith', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'evelyn.bell60@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 63.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-08-09', 1),
 (59, NULL, 0, NULL, NULL, NULL, '5', NULL, NULL, NULL, 'Morgan', 'Levi', 'Anne', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'levi.morgan59@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 99.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-04-12', 1),
@@ -2352,7 +2597,7 @@ INSERT INTO `person_table` (`person_id`, `profile_img`, `campus`, `academicProgr
 (4, NULL, 1, '', NULL, NULL, '36', NULL, NULL, NULL, 'Brown', 'Sarah', 'Kate', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'sarah.brown4@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-01-13', 1),
 (5, NULL, 1, NULL, NULL, NULL, '15', NULL, NULL, NULL, 'Jones', 'David', 'James', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'david.jones5@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 39.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-04-27', 1),
 (6, NULL, 1, NULL, NULL, NULL, '38', NULL, NULL, NULL, 'Garcia', 'Jessica', 'Belle', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'jessica.garcia6@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-09-29', 1),
-(61, '2025100061_1by1_2025.png', 1, 'Undergraduate', 'Freshman (First Year)', 'Transferee', '15', '14', '13', 'First Year', 'De La Cruz', 'Lloyd Cedrick', 'Pacheco', '', 'Ced', '5\'5', '75', '136456090247', 0, 0, 0, '', '', '2004-04-04', 21, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Islam', 'Single', 'Tagbanua', '09511906528', 'delacruz.lc.bsinfotech@gmail.com', '880 L. Sta. Rita St. Tondo Manila', 'Barangay 11', '1012', 'National Capital Region (NCR)', 'Metro Manila, First District', 'Tondo I / Ii', 'n/a', 0, '880 L. Sta. Rita St. Tondo Manila', 'Barangay 11', '1012', 'National Capital Region (NCR)', 'Metro Manila, First District', 'Tondo I / Ii', 'n/a', 0, 0, 'De La Cruz', 'Lloyd', 'Lacanlale', '', 'Talloyd', 0, 'High School Graduate', 'UP Diliman', 'Engineering', '1990', '19 G Dona yayang Street Libis', '09181234567', 'Engineer', 'ABC Corp', '50000', 'montano.ma.bsinfotech@gmail.com', 0, 'Montano', 'Mark Anthony', 'Anne', 'Jr.', 'Janey', 1, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '45000', 'montano.ma.bsinfotech@gmail.com', 'Mother', 'Montano', 'Mark Anthony', 'Jose', 'Jr.', 'Benny', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '1,000,000 and above', 'High School/Junior High School', 'Rizal High School', 'Pasig City', 'STEM', 'With Honors', 95.00, 2016, 'Senior High School', 'NTC', 'Mendiola', 'BSIT', 'With high honor', 95.00, 2022, 'Information and Communications Technology (ICT)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 'bayugisik', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '06/09/2025', 1),
+(61, '2025100061_1by1_2025.jpg', 0, 'Undergraduate', 'Freshman (First Year)', 'Transferee', '15', '14', '13', 'First Year', 'De La Cruz', 'Lloyd Cedrick', 'Pacheco', '', 'Ced', '5\'5', '75', '136456090247', 0, 0, 0, '', '', '2004-04-04', 21, 'Manila, Philippines', 'Tagalog, English', 'FILIPINO', 'Islam', 'Single', 'Tagbanua', '09511906528', 'delacruz.lc.bsinfotech@gmail.com', '880 L. Sta. Rita St. Tondo Manila', 'Barangay 11', '1012', 'National Capital Region (NCR)', 'Metro Manila, First District', 'Tondo I / Ii', 'n/a', 0, '880 L. Sta. Rita St. Tondo Manila', 'Barangay 11', '1012', 'National Capital Region (NCR)', 'Metro Manila, First District', 'Tondo I / Ii', 'n/a', 0, 0, 'De La Cruz', 'Lloyd', 'Lacanlale', '', 'Talloyd', 0, 'High School Graduate', 'UP Diliman', 'Engineering', '1990', '19 G Dona yayang Street Libis', '09181234567', 'Engineer', 'ABC Corp', '50000', 'montano.ma.bsinfotech@gmail.com', 0, 'Montano', 'Mark Anthony', 'Anne', 'Jr.', 'Janey', 1, '', '', '', '', '', '09221234567', 'Accountant', 'XYZ Corp', '45000', 'montano.ma.bsinfotech@gmail.com', 'Mother', 'Montano', 'Mark Anthony', 'Jose', 'Jr.', 'Benny', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '1,000,000 and above', 'High School/Junior High School', 'Rizal High School', 'Pasig City', 'STEM', 'With Honors', 95.00, 2016, 'Senior High School', 'NTC', 'Mendiola', 'BSIT', 'With high honor', 95.00, 2022, 'Information and Communications Technology (ICT)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 'bayugisik', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '06/09/2025', 1),
 (62, NULL, 0, NULL, NULL, NULL, '47', '50', '55', NULL, 'Mendoza', 'Sofia', 'Aquino', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person62@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 76.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2021-11-02', 1),
 (63, NULL, 0, NULL, NULL, NULL, '12', '5', '44', NULL, 'Lopez', 'Maria', 'Aquino', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person63@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 32.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2020-11-07', 1),
 (64, NULL, 0, NULL, NULL, NULL, '41', '18', '18', NULL, 'Domingo', 'Sofia', 'Ramos', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person64@example.com', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 28.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-08-02', 1),
@@ -2515,9 +2760,11 @@ INSERT INTO `person_table` (`person_id`, `profile_img`, `campus`, `academicProgr
 (327, '2025100218_1by1_2025.png', 0, 'Undergraduate', 'Freshman (First Year)', 'Senior High School Graduate', '15', '14', '16', 'First Year', 'Montaño123', 'Mark Anthony12', 'Placido12', '', 'Mark', '131', '12', '12345678', 0, 0, 0, '', '', '2025-10-02', 25, 'gvdsg', 'fsdf', 'BERMUDAN', 'Christian', 'Single', 'Balangao', '4567890', 'adasdsda@gmail.com', 'fsdfgdrfhfgjfg', 'Lambonao', 'khjldsafas', 'Region X (Northern Mindanao)', 'Bukidnon', 'Malitbog', 'sadasda', 0, 'fsdfgdrfhfgjfg', 'Lambonao', 'khjldsafas', 'Region X (Northern Mindanao)', 'Bukidnon', 'Malitbog', 'sadasda', 1, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Mother', 'dsgsd', 'cxc', 'cxvxcvx', '', 'xcvxcv', 'xcvx', 'xcvxcvx', 'xcvxc', '135,000 to 250,000', 'High School/Junior High School', 'xcvxcv', 'xcvx', 'xcvxc', 'xcvx', 90.00, 2029, 'High School/Junior High School', 'hfkmghjdfg', 'asfasf', 'dasfsafas', '123', 78.00, 2025, 'Science, Technology, Engineering, and Mathematics (STEM)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-02', 1),
 (328, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1),
 (329, '2025100220_1by1_2025.png', 1, 'Techvoc', 'Freshman (First Year)', 'ALS Passer', '16', '12', '17', 'First Year', 'Tamad', 'Juan', 'J', '', 'GNASJGN', '5\'11', '60', '12345678', 0, 0, 0, '', '', '2003-06-26', 51, 'gvdsg', 'fsdf', 'BOLIVIAN', 'Christian', 'Single', 'Bagobo', '4567890', 'markmontano0626@gmail.com', 'fsdfgdrfhfgjfg', 'Dalid', 'khjldsafas', 'Region VIII (Eastern Visayas)', 'Eastern Samar', 'Oras', 'fsaffs', 0, 'fsdfgdrfhfgjfg', 'Dalid', 'khjldsafas', 'Region VIII (Eastern Visayas)', 'Eastern Samar', 'Oras', 'fsaffs', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Cousin', 'Parker', 'gsdgsd', 'gdfjghkiju', '', 'fsdgsdgsd', '789 Recto Av', 'safasf', 'hrfthsdgas', '80,000 and below', 'Senior High School', 'gfdhfg', 'gsdgsdg', 'fasf', 'fsaf', 100.00, 90, 'Senior High School', 'fasf', 'fasf', 'fsaf', '90', 100.00, 2000, 'Information and Communications Technology (ICT)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-03', 1),
-(330, '2025100221_1by1_2025.jpg', 1, 'Undergraduate', 'Freshman (First Year)', 'ALS Passer', '3', '7', '8', 'First Year', 'Pedro', 'Penduco', 'Juan', '', 'fsa', '154', '40', '21353112', 0, 0, 0, '', '', '2003-10-07', 25, 'Manila', 'Tagalog', 'BRUNEI', 'Aglipay', 'Single', 'Bangon', '5125215125', 'markmontano0626@gmail.com', 'FASGASG', 'Malayo Sur', '1115', 'Region VII (Central Visayas)', 'Bohol', 'Cortes', 'RASRAS', 0, 'FASGASG', 'Malayo Sur', '1115', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Cortes', 'RASRAS', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Brother/Sister', 'fsfas', 'fsaf', 'fasf', '', 'dfhdf', 'fasfasfa', '215264', 'markmontano522@gmail.com', '80,000 to 135,000', 'Senior High School', 'asgsag', 'sagasg', 'gsg', 'sgasg', 90.00, 2000, 'Senior High School', 'sgasg', 'sagsa', 'gasg', 'sagd', 85.00, 2008, 'Information and Communications Technology (ICT)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-07', 1),
+(330, '2025100221_1by1_2025.jpg', 0, 'Undergraduate', 'Freshman (First Year)', 'ALS Passer', '3', '7', '8', 'First Year', 'Pedro', 'Penduco', 'Juan', NULL, 'fsa', '154', '40', '21353112', 0, 0, 0, NULL, NULL, '2003-10-07', 25, 'Manila', 'Tagalog', 'BRUNEI', 'Aglipay', 'Single', 'Bangon', '5125215125', 'markmontano0626@gmail.com', 'FASGASG', 'Malayo Sur', '1115', 'Region VII (Central Visayas)', 'Bohol', 'Cortes', 'RASRAS', 0, 'FASGASG', 'Malayo Sur', '1115', 'National Capital Region (NCR)', 'Metro Manila, Second District', 'Cortes', 'RASRAS', 0, 1, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Brother/Sister', 'fsfas', 'fsaf', 'fasf', NULL, 'dfhdf', 'fasfasfa', '215264', 'markmontano522@gmail.com', '80,000 to 135,000', 'Senior High School', 'asgsag', 'sagasg', 'gsg', 'sgasg', 90.00, 2000, 'Senior High School', 'sgasg', 'sagsa', 'gasg', 'sagd', 85.00, 2008, 'Information and Communications Technology (ICT)', 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2025-10-07', 1),
 (331, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1),
-(332, '2025100223_1by1_2025.jpg', 0, 'Techvoc', 'Freshman (First Year)', 'Senior High School Graduating Student', '4', '1', '4', 'First Year', 'Montano', 'Bago', 'Placido', '', 'Johnny', '165', '53', 'No LRN Number', 0, 0, 0, '', '', '2000-10-12', 22, 'Manila, Philippines', 'Tagalog, English', 'COSTA RICAN', 'Baptist', 'Married', 'Bolinao', '+639953242510', 'montano.ma.bsinfotech@gmail.com', '19 G Dona yayang Street Libis', 'Balidbid', '4100', 'Region I (Ilocos Region)', 'Ilocos Sur', 'Salcedo (Baugen)', 'DSWD1234567', 0, '19 G Dona yayang Street Libis', 'Balidbid', '4100', 'Region I (Ilocos Region)', 'Ilocos Sur', 'Salcedo (Baugen)', 'DSWD1234567', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Brother/Sister', 'Montano', 'Mark Anthony', 'Placido', '', 'Benny', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '80,000 and below', 'High School/Junior High School', 'f', 'Pasig City', 'STEM', 'With Honors', 100.00, 2000, 'High School/Junior High School', 'NTC', 'Mendiola', 'BSIT', 'With high honor', 999.99, 2000, 'Home Economics (HE)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-09', 1);
+(332, '2025100223_1by1_2025.jpg', 0, 'Techvoc', 'Freshman (First Year)', 'Senior High School Graduating Student', '4', '1', '4', 'First Year', 'Montano', 'Bago', 'Placido', '', 'Johnny', '165', '53', 'No LRN Number', 0, 0, 0, '', '', '2000-10-12', 22, 'Manila, Philippines', 'Tagalog, English', 'COSTA RICAN', 'Baptist', 'Married', 'Bolinao', '+639953242510', 'montano.ma.bsinfotech@gmail.com', '19 G Dona yayang Street Libis', 'Balidbid', '4100', 'Region I (Ilocos Region)', 'Ilocos Sur', 'Salcedo (Baugen)', 'DSWD1234567', 0, '19 G Dona yayang Street Libis', 'Balidbid', '4100', 'Region I (Ilocos Region)', 'Ilocos Sur', 'Salcedo (Baugen)', 'DSWD1234567', 0, 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 1, '', '', '', '', '', 0, '', '', '', '', '', '', '', '', '', '', 'Brother/Sister', 'Montano', 'Mark Anthony', 'Placido', '', 'Benny', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '80,000 and below', 'High School/Junior High School', 'f', 'Pasig City', 'STEM', 'With Honors', 100.00, 2000, 'High School/Junior High School', 'NTC', 'Mendiola', 'BSIT', 'With high honor', 999.99, 2000, 'Home Economics (HE)', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0, '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', 1, '2025-10-09', 1),
+(333, '2025100224_1by1_2025.png', 1, 'Techvoc', 'Freshman (First Year)', 'ALS Passer', '29', '30', '40', 'First Year', 'Montano', 'Mark Anthony', 'Alberto', NULL, 'Mark', '165', '54', '123456789012', NULL, 0, NULL, NULL, NULL, '2003-06-26', 22, 'Manila, Philippines', 'Tagalog, English', 'SPANISH', 'Catholic', 'Single', 'Buhid', '+639953242510', 'montano.ma.bsinfotech@gmail.com', '19 G Dona yayang Street Libis', 'Mapangpang', '4100', 'Region III (Central Luzon)', 'Nueva Ecija', 'Lupao', 'DSWD123456', NULL, '19 G Dona yayang Street Libis', 'Tugas', '4100', 'Region VII (Central Visayas)', 'Cebu', 'Madridejos', 'DSWD123456', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1),
+(334, '2025100225_1by1_2025.jpg', 0, 'Undergraduate', 'Freshman (First Year)', 'Senior High School Graduating Student', '12', '15', '17', 'Second Year', 'Montano', 'Mark Anthony', 'Placido', 'Jr.', 'Mac', '5\'11', '65kg', '123456789012', NULL, 0, NULL, NULL, NULL, '2000-01-01', 25, 'Manila, Philippines', 'Tagalog, English', 'BOTSWANIAN', 'Atheist', 'Single', 'Balangingi', '+639953242510', 'montano.ma.bsinfotech@gmail.com', '19 G Dona yayang Street Libis', 'Concepcion', '4100', 'Region XI (Davao Region)', 'Davao Del Norte', 'Asuncion (Saug)', 'DSWD123456', 1, '19 G Dona yayang Street Libis', 'Concepcion', '4100', 'Region XI (Davao Region)', 'Davao Del Norte', 'Asuncion (Saug)', 'DSWD123456', NULL, 1, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Uncle', 'Montano', 'Mark Anthony', 'Placido', 'Jr.', 'Benny', '19 G Dona yayang Street Libis', '09953242510', 'montano.ma.bsinfotech@gmail.com', '80,000 and below', 'High School/Junior High School', 'CGEAHS', 'Pasig City', 'STEM', 'With Honors', 92.50, 2022, 'Graduate', 'CGEAHS', 'Rizal High School', 'Rizal High School', 'with Honors', 100.00, 2025, 'Science, Technology, Engineering, and Mathematics (STEM)', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2025-10-20', 1);
 
 -- --------------------------------------------------------
 
@@ -2545,8 +2792,7 @@ INSERT INTO `requirements_table` (`id`, `description`, `short_label`, `label`, `
 (4, 'Certificate belonging to Graduating Class', 'CBGC', NULL, 'Regular', 1),
 (5, 'Copy of Vaccine Card (1st and 2nd Dose)', 'CVC', NULL, 'Medical', 1),
 (32, 'THESIS PURPOSES', 'TP', NULL, 'Regular', 1),
-(35, 'INFORMATION TECHNOLOGY', 'TH', NULL, 'Others', 1),
-(36, 'bagoto', 'bg', NULL, 'Regular', 1);
+(35, 'INFORMATION TECHNOLOGY', 'TH', NULL, 'Others', 1);
 
 -- --------------------------------------------------------
 
@@ -2656,13 +2902,13 @@ INSERT INTO `requirement_uploads` (`upload_id`, `requirements_id`, `person_id`, 
 (319, 5, 330, 1, '2025100221_CVC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 1, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-09 19:51:52', '61'),
 (320, 32, 330, 1, '2025100221_TP_2025.pdf', 'exampermit.pdf', '1', 1, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-09 20:24:57', '61'),
 (324, 35, 330, 1, '2025100221_TH_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 2, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 01:36:04', '61'),
-(325, 1, 332, 1, '2025100223_PSA_2025.pdf', 'INITIAL-PRESENTATION-RUBRICS-SYSARCH2-4B.docx.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:42', NULL),
-(326, 2, 332, 1, '2025100223_F138_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:45', NULL),
-(327, 3, 332, 1, '2025100223_CGMC_2025.pdf', 'officeoftheregistrar.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:48', NULL),
-(328, 4, 332, 1, '2025100223_CBGC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:50', NULL),
-(329, 32, 332, 1, '2025100223_TP_2025.pdf', 'examinationpermit.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:35:53', NULL),
+(325, 1, 332, 1, '2025100223_PSA_2025.pdf', 'INITIAL-PRESENTATION-RUBRICS-SYSARCH2-4B.docx.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:42', NULL),
+(326, 2, 332, 1, '2025100223_F138_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:45', NULL),
+(327, 3, 332, 1, '2025100223_CGMC_2025.pdf', 'officeoftheregistrar.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:48', NULL),
+(328, 4, 332, 1, '2025100223_CBGC_2025.pdf', 'ProgramEvaluationSample.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:50', NULL),
+(329, 32, 332, 1, '2025100223_TP_2025.pdf', 'examinationpermit.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:53', NULL),
 (330, 5, 332, 1, '2025100223_CVC_2025.pdf', 'admissionformprocess.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:35:56', NULL),
-(331, 35, 332, 1, '2025100223_TH_2025.pdf', 'admissionservices.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, NULL, '2025-10-10 07:36:00', NULL);
+(331, 35, 332, 1, '2025100223_TH_2025.pdf', 'admissionservices.pdf', '1', 0, 'Documents Verified & ECAT', '[]', 1, 1, '2025-10-10 07:36:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -2908,7 +3154,9 @@ INSERT INTO `user_accounts` (`user_id`, `person_id`, `email`, `password`, `role`
 (222, 329, 'barny@gmail.com', '$2b$10$KvRKLNTtmcCfY76VGvx.rOOORpmeJXVZ6oOujQAIRAVvGfllP.SK6', 'applicant', NULL),
 (223, 330, 'eunice@gmail.com', '$2b$10$fVw5.lrwgg1lk5MHhf1lLOEs6p38M6F/S0eXIOwHwvs0z4If9ccF6', 'applicant', NULL),
 (224, 331, 'lalamo@gmail.com', '$2b$10$jub2wV16/p66BljMKo7iV.5abZQBEoSPxgaLSAnUsPT6JiXYR/COO', 'applicant', NULL),
-(225, 332, 'bago@gmail.com', '$2b$10$T6/hFNevYC15I93mtAhkBeJKsZ1J.3MoDo81ZMDUkRM5lYqZJbgym', 'applicant', NULL);
+(225, 332, 'bago@gmail.com', '$2b$10$T6/hFNevYC15I93mtAhkBeJKsZ1J.3MoDo81ZMDUkRM5lYqZJbgym', 'applicant', NULL),
+(226, 333, 'markanthony@gmail.com', '$2b$10$jwAlczPTETw//Pos4oJQMeYNLCrQt7BVkgmPaStPeNo1GsNIf8UlK', 'applicant', NULL),
+(227, 334, 'ngayon@gmail.com', '$2b$10$hfuNguX3Qlr6OYbfn5SPjeEJbLo9swtHfcE4IW.xUugCi5Mi0cm6G', 'applicant', NULL);
 
 --
 -- Indexes for dumped tables
@@ -2933,6 +3181,12 @@ ALTER TABLE `announcements`
 ALTER TABLE `applicant_numbering_table`
   ADD PRIMARY KEY (`applicant_number`),
   ADD UNIQUE KEY `person_id` (`person_id`);
+
+--
+-- Indexes for table `company_settings`
+--
+ALTER TABLE `company_settings`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `email_templates`
@@ -2969,6 +3223,12 @@ ALTER TABLE `interview_applicants`
 --
 ALTER TABLE `interview_exam_schedule`
   ADD PRIMARY KEY (`schedule_id`);
+
+--
+-- Indexes for table `medical_requirements`
+--
+ALTER TABLE `medical_requirements`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `notifications`
@@ -3017,13 +3277,19 @@ ALTER TABLE `user_accounts`
 -- AUTO_INCREMENT for table `admission_exam`
 --
 ALTER TABLE `admission_exam`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3642;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3667;
 
 --
 -- AUTO_INCREMENT for table `announcements`
 --
 ALTER TABLE `announcements`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `company_settings`
+--
+ALTER TABLE `company_settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `email_templates`
@@ -3053,7 +3319,7 @@ ALTER TABLE `faculty_evaluation_table`
 -- AUTO_INCREMENT for table `interview_applicants`
 --
 ALTER TABLE `interview_applicants`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=220;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=222;
 
 --
 -- AUTO_INCREMENT for table `interview_exam_schedule`
@@ -3062,22 +3328,28 @@ ALTER TABLE `interview_exam_schedule`
   MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT for table `medical_requirements`
+--
+ALTER TABLE `medical_requirements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=801;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=935;
 
 --
 -- AUTO_INCREMENT for table `person_status_table`
 --
 ALTER TABLE `person_status_table`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1625;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1670;
 
 --
 -- AUTO_INCREMENT for table `person_table`
 --
 ALTER TABLE `person_table`
-  MODIFY `person_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=333;
+  MODIFY `person_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=335;
 
 --
 -- AUTO_INCREMENT for table `requirements_table`
@@ -3095,7 +3367,7 @@ ALTER TABLE `requirement_uploads`
 -- AUTO_INCREMENT for table `user_accounts`
 --
 ALTER TABLE `user_accounts`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=226;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=228;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

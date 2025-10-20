@@ -151,10 +151,16 @@ const Dashboard1 = (props) => {
   // Do not alter
   const handleUpdate = async (updatedPerson) => {
     try {
+      // Prevent sending empty body
+      if (!updatedPerson || Object.keys(updatedPerson).length === 0) {
+        console.warn("No data to update — skipping request.");
+        return;
+      }
+
       await axios.put(`http://localhost:5000/api/person/${userID}`, updatedPerson);
-      console.log("Auto-saved");
+      console.log("Auto-saved successfully:", updatedPerson);
     } catch (error) {
-      console.error("Auto-save failed:", error);
+      console.error("Auto-save failed:", error.response?.data || error.message);
     }
   };
 
@@ -895,8 +901,7 @@ const Dashboard1 = (props) => {
                       },
                     });
                   }}
-                  onBlur={handleBlur}
-                >
+                  onBlur={() => handleUpdate(person)}                >
                   <MenuItem value=""><em>Select Campus</em></MenuItem>
                   <MenuItem value="0">MANILA</MenuItem>
                   <MenuItem value="1">CAVITE</MenuItem>
@@ -920,8 +925,7 @@ const Dashboard1 = (props) => {
                   value={person.academicProgram || ""}
                   label="Academic Program"
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                >
+                  onBlur={() => handleUpdate(person)}                >
                   <MenuItem value=""><em>Select Program</em></MenuItem>
                   <MenuItem value="Techvoc">Techvoc</MenuItem>
                   <MenuItem value="Undergraduate">Undergraduate</MenuItem>
@@ -944,8 +948,7 @@ const Dashboard1 = (props) => {
                   value={person.classifiedAs || ""}
                   label="Classified As"
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                >
+                  onBlur={() => handleUpdate(person)}                >
                   <MenuItem value=""><em>Select Classification</em></MenuItem>
                   <MenuItem value="Freshman (First Year)">Freshman (First Year)</MenuItem>
                   <MenuItem value="Transferee">Transferee</MenuItem>
@@ -971,8 +974,7 @@ const Dashboard1 = (props) => {
                   value={person.applyingAs || ""}
                   label="Applying As"
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                >
+                  onBlur={() => handleUpdate(person)}                >
                   <MenuItem value=""><em>Select Applying</em></MenuItem>
                   <MenuItem value="Senior High School Graduate">Senior High School Graduate</MenuItem>
                   <MenuItem value="Senior High School Graduating Student">Senior High School Graduating Student</MenuItem>
@@ -1009,8 +1011,7 @@ const Dashboard1 = (props) => {
                       <Select
                         name="program"
                         value={person.program || ""}
-                        onBlur={handleBlur}
-                        onChange={handleChange}
+                        onBlur={() => handleUpdate(person)} onChange={handleChange}
                         label="Program"
                       >
                         <MenuItem value=""><em>Select Program</em></MenuItem>
@@ -1034,8 +1035,7 @@ const Dashboard1 = (props) => {
                       <Select
                         name="program2"
                         value={person.program2 || ""}
-                        onBlur={handleBlur}
-                        onChange={handleChange}
+                        onBlur={() => handleUpdate(person)} onChange={handleChange}
                         label="Program 2"
                       >
                         <MenuItem value=""><em>Select Program</em></MenuItem>
@@ -1059,8 +1059,7 @@ const Dashboard1 = (props) => {
                       <Select
                         name="program3"
                         value={person.program3 || ""}
-                        onBlur={handleBlur}
-                        onChange={handleChange}
+                        onBlur={() => handleUpdate(person)} onChange={handleChange}
                         label="Program 3"
                       >
                         <MenuItem value=""><em>Select Program</em></MenuItem>
@@ -1133,8 +1132,7 @@ const Dashboard1 = (props) => {
                   value={person.yearLevel || ""}
                   label="Year Level"
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                >
+                  onBlur={() => handleUpdate(person)}                >
                   <MenuItem value=""><em>Select Year Level</em></MenuItem>
                   <MenuItem value="First Year">First Year</MenuItem>
                   <MenuItem value="Second Year">Second Year</MenuItem>
@@ -1163,8 +1161,7 @@ const Dashboard1 = (props) => {
                   required
                   value={person.last_name}
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                  placeholder="Enter your Last Name"
+                  onBlur={() => handleUpdate(person)} placeholder="Enter your Last Name"
                   error={errors.last_name}
                   helperText={errors.last_name ? "This field is required." : ""}
 
@@ -1181,8 +1178,7 @@ const Dashboard1 = (props) => {
                   required
                   value={person.first_name}
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                  placeholder="Enter your First Name"
+                  onBlur={() => handleUpdate(person)} placeholder="Enter your First Name"
                   error={errors.first_name}
                   helperText={errors.first_name ? "This field is required." : ""}
                 />
@@ -1198,8 +1194,7 @@ const Dashboard1 = (props) => {
                   required
                   value={person.middle_name}
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                  placeholder="Enter your Middle Name"
+                  onBlur={() => handleUpdate(person)} placeholder="Enter your Middle Name"
                   error={errors.middle_name}
                   helperText={errors.middle_name ? "This field is required." : ""}
                 />
@@ -1217,8 +1212,7 @@ const Dashboard1 = (props) => {
                     value={person.extension || ""}
                     label="Extension"
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                  >
+                    onBlur={() => handleUpdate(person)}                  >
                     <MenuItem value=""><em>None</em></MenuItem>
                     <MenuItem value="Jr.">Jr.</MenuItem>
                     <MenuItem value="Sr.">Sr.</MenuItem>
@@ -1244,8 +1238,7 @@ const Dashboard1 = (props) => {
                   required
                   value={person.nickname}
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                  placeholder="Enter your Nickname"
+                  onBlur={() => handleUpdate(person)} placeholder="Enter your Nickname"
                   error={errors.nickname}
                   helperText={errors.nickname ? "This field is required." : ""}
                 />
@@ -1263,8 +1256,7 @@ const Dashboard1 = (props) => {
                     name="height"
                     value={person.height}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="Enter your Height"
+                    onBlur={() => handleUpdate(person)} placeholder="Enter your Height"
                     error={!!errors.height}
                     fullWidth
                   />
@@ -1288,8 +1280,7 @@ const Dashboard1 = (props) => {
                     name="weight"
                     value={person.weight}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="Enter your Weight"
+                    onBlur={() => handleUpdate(person)} placeholder="Enter your Weight"
                     error={!!errors.weight}
                     fullWidth
                   />
@@ -1317,8 +1308,7 @@ const Dashboard1 = (props) => {
                 label="Enter your LRN Number"
                 value={person.lrnNumber === "No LRN Number" ? "" : person.lrnNumber || ""}
                 onChange={handleChange}
-                onBlur={handleBlur}
-                disabled={person.lrnNumber === "No LRN Number"}
+                onBlur={() => handleUpdate(person)} disabled={person.lrnNumber === "No LRN Number"}
                 size="small"
                 sx={{ width: 220 }}
                 InputProps={{ sx: { height: 40 } }}
@@ -1344,8 +1334,7 @@ const Dashboard1 = (props) => {
                       setIsLrnNA(checked);         // optional: if you're tracking this separately
                       setLrnNAFlag(checked ? "1" : "0"); // optional: if you're sending this to backend
                     }}
-                    onBlur={handleBlur}
-                  />
+                    onBlur={() => handleUpdate(person)} />
                 }
                 label="N/A"
                 sx={{ mr: 2 }}
@@ -1370,8 +1359,7 @@ const Dashboard1 = (props) => {
                     },
                   });
                 }}
-                onBlur={handleBlur}
-                error={Boolean(errors.gender)}
+                onBlur={() => handleUpdate(person)} error={Boolean(errors.gender)}
                 sx={{ width: 150 }}
                 InputProps={{ sx: { height: 40 } }}
                 inputProps={{ style: { height: 40 } }}
@@ -1411,8 +1399,7 @@ const Dashboard1 = (props) => {
                     name="pwdType"
                     value={person.pwdType || ""}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    required={person.pwdMember === 1}
+                    onBlur={() => handleUpdate(person)} required={person.pwdMember === 1}
                     error={person.pwdMember === 1 && !!errors.pwdType}
                     helperText={
                       person.pwdMember === 1 && errors.pwdType
@@ -1452,8 +1439,7 @@ const Dashboard1 = (props) => {
                     name="pwdId"
                     value={person.pwdId || ""}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    required={person.pwdMember === 1}
+                    onBlur={() => handleUpdate(person)} required={person.pwdMember === 1}
                     error={person.pwdMember === 1 && !!errors.pwdId}
                     helperText={
                       person.pwdMember === 1 && errors.pwdId
@@ -1485,8 +1471,7 @@ const Dashboard1 = (props) => {
                   required
                   value={person.birthOfDate || ""}
                   onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={!!errors.birthOfDate}
+                  onBlur={() => handleUpdate(person)} error={!!errors.birthOfDate}
                   helperText={errors.birthOfDate ? "This field is required." : ""}
                 />
               </Box>
@@ -1503,8 +1488,7 @@ const Dashboard1 = (props) => {
                   value={person.age || ""}
                   placeholder="Enter your Age"
                   required
-                  onBlur={handleBlur}
-                  onChange={handleChange}
+                  onBlur={() => handleUpdate(person)} onChange={handleChange}
                   error={!!errors.age}
                   helperText={errors.age ? "This field is required." : ""}
                   InputProps={{ readOnly: true }} // read-only so user can’t manually change
@@ -1543,8 +1527,7 @@ const Dashboard1 = (props) => {
                     name="citizenship"
                     value={person.citizenship || ""}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    label="Citizenship" // Required for floating label
+                    onBlur={() => handleUpdate(person)} label="Citizenship" // Required for floating label
                   >
                     <MenuItem value="">
                       <em>Select Citizenship</em>
@@ -1684,8 +1667,7 @@ const Dashboard1 = (props) => {
                     name="religion"
                     value={person.religion || ""}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    label="Religion" // Enables floating label
+                    onBlur={() => handleUpdate(person)} label="Religion" // Enables floating label
                   >
                     <MenuItem value="">
                       <em>Select Religion</em>
@@ -1732,8 +1714,7 @@ const Dashboard1 = (props) => {
                     name="civilStatus"
                     value={person.civilStatus || ""}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    label="Civil Status"
+                    onBlur={() => handleUpdate(person)} label="Civil Status"
                   >
                     <MenuItem value="">
                       <em> Select Status </em>
@@ -1762,8 +1743,7 @@ const Dashboard1 = (props) => {
                     name="tribeEthnicGroup"
                     value={person.tribeEthnicGroup || ""}
                     onChange={handleChange}
-                    onBlur={handleBlur}
-                    label="Tribe/Ethnic Group"
+                    onBlur={() => handleUpdate(person)} label="Tribe/Ethnic Group"
                   >
                     <MenuItem value="">
                       <em>Select Tribe/Ethnic Group</em>
@@ -1841,8 +1821,7 @@ const Dashboard1 = (props) => {
                   placeholder="Enter your Cellphone Number +63"
                   required
                   value={person.cellphoneNumber}
-                  onBlur={handleBlur}
-                  onChange={handleChange}
+                  onBlur={() => handleUpdate(person)} onChange={handleChange}
                   error={!!errors.cellphoneNumber}
                   helperText={errors.cellphoneNumber && "This field is required."}
                 />
@@ -1860,8 +1839,7 @@ const Dashboard1 = (props) => {
                   required
                   value={person.emailAddress}
                   placeholder="Enter your Email Address (e.g., username@gmail.com)"
-                  onBlur={handleBlur}
-                  onChange={handleChange}
+                  onBlur={() => handleUpdate(person)} onChange={handleChange}
                   error={!!errors.emailAddress}
                   helperText={errors.emailAddress && "This field is required."}
                 />
@@ -1884,8 +1862,7 @@ const Dashboard1 = (props) => {
                   size="small"
                   name="presentStreet"
                   value={person.presentStreet}
-                  onBlur={handleBlur}
-                  placeholder="Enter your Present Street"
+                  onBlur={() => handleUpdate(person)} placeholder="Enter your Present Street"
                   onChange={handleChange}
                   error={!!errors.presentStreet}
                   helperText={errors.presentStreet && "This field is required."}
@@ -1900,8 +1877,7 @@ const Dashboard1 = (props) => {
                   name="presentZipCode"
                   placeholder="Enter your Zip Code"
                   value={person.presentZipCode}
-                  onBlur={handleBlur}
-                  onChange={handleChange}
+                  onBlur={() => handleUpdate(person)} onChange={handleChange}
                   error={!!errors.presentZipCode}
                   helperText={errors.presentZipCode && "This field is required."}
                 />
@@ -1917,8 +1893,7 @@ const Dashboard1 = (props) => {
                   labelId="present-region-label"
                   name="presentRegion"
                   value={person.presentRegion || ""}
-                  onBlur={handleBlur}
-                  onChange={(e) => {
+                  onBlur={() => handleUpdate(person)} onChange={(e) => {
                     handleChange(e);
                     setSelectedRegion(e.target.value);
                     setSelectedProvince("");
@@ -1952,8 +1927,7 @@ const Dashboard1 = (props) => {
                   labelId="present-province-label"
                   name="presentProvince"
                   value={person.presentProvince || ""}
-                  onBlur={handleBlur}
-                  onChange={(e) => {
+                  onBlur={() => handleUpdate(person)} onChange={(e) => {
                     handleChange(e);
                     setSelectedProvince(e.target.value);
                     setSelectedCity("");
@@ -1989,8 +1963,7 @@ const Dashboard1 = (props) => {
                   labelId="present-municipality-label"
                   name="presentMunicipality"
                   value={person.presentMunicipality || ""}
-                  onBlur={handleBlur}
-                  onChange={(e) => {
+                  onBlur={() => handleUpdate(person)} onChange={(e) => {
                     handleChange(e);
                     setSelectedCity(e.target.value);
                     setSelectedBarangay("");
@@ -2021,8 +1994,7 @@ const Dashboard1 = (props) => {
                   labelId="present-barangay-label"
                   name="presentBarangay"
                   value={person.presentBarangay || ""}
-                  onBlur={handleBlur}
-                  onChange={(e) => {
+                  onBlur={() => handleUpdate(person)} onChange={(e) => {
                     handleChange(e);
                     setSelectedBarangay(e.target.value);
                     autoSave();
@@ -2054,8 +2026,7 @@ const Dashboard1 = (props) => {
                 size="small"
                 name="presentDswdHouseholdNumber"
                 value={person.presentDswdHouseholdNumber}
-                onBlur={handleBlur}
-                onChange={handleChange}
+                onBlur={() => handleUpdate(person)} onChange={handleChange}
                 placeholder="Enter your Present DSWD Household Number"
                 error={!!errors.presentDswdHouseholdNumber}
                 helperText={errors.presentDswdHouseholdNumber && "This field is required."}
@@ -2068,15 +2039,15 @@ const Dashboard1 = (props) => {
             <FormControlLabel
               control={
                 <Checkbox
-                  name="same_as_present_address"
-                  checked={person.same_as_present_address === 1}
+                  name="sameAsPresentAddress"
+                  checked={person.sameAsPresentAddress === 1}
                   onChange={(e) => {
                     const checked = e.target.checked;
-
                     const updatedPerson = {
                       ...person,
-                      same_as_present_address: checked ? 1 : 0,
+                      sameAsPresentAddress: checked ? 1 : 0,
                     };
+
 
                     if (checked) {
                       updatedPerson.permanentStreet = person.presentStreet;
@@ -2096,8 +2067,7 @@ const Dashboard1 = (props) => {
                     setPerson(updatedPerson);
                     handleUpdate(updatedPerson); // optional: real-time save
                   }}
-                  onBlur={handleBlur}
-                />
+                  onBlur={() => handleUpdate(person)} />
               }
               label="Same as Present Address"
             />
@@ -2113,8 +2083,7 @@ const Dashboard1 = (props) => {
                   name="permanentStreet"
                   placeholder="Enter your Permanent Street"
                   value={person.permanentStreet}
-                  onBlur={handleBlur}
-                  onChange={handleChange}
+                  onBlur={() => handleUpdate(person)} onChange={handleChange}
                   error={!!errors.permanentStreet}
                   helperText={errors.permanentStreet && "This field is required."}
                 />
@@ -2128,8 +2097,7 @@ const Dashboard1 = (props) => {
                   name="permanentZipCode"
                   placeholder="Enter your Permanent Zip Code"
                   value={person.permanentZipCode}
-                  onBlur={handleBlur}
-                  onChange={handleChange}
+                  onBlur={() => handleUpdate(person)} onChange={handleChange}
                   error={!!errors.permanentZipCode}
                   helperText={errors.permanentZipCode && "This field is required."}
                 />
@@ -2148,8 +2116,7 @@ const Dashboard1 = (props) => {
                     name="permanentRegion"
                     value={person.permanentRegion || ""}
                     label="Select Region"
-                    onBlur={handleBlur}
-                    onChange={(e) => {
+                    onBlur={() => handleUpdate(person)} onChange={(e) => {
                       handleChange(e);
                       setPermanentRegion(e.target.value);
                       setPermanentProvince("");
@@ -2187,8 +2154,7 @@ const Dashboard1 = (props) => {
                     name="permanentProvince"
                     value={person.permanentProvince || ""}
                     label="Select Province"
-                    onBlur={handleBlur}
-                    onChange={(e) => {
+                    onBlur={() => handleUpdate(person)} onChange={(e) => {
                       handleChange(e);
                       setPermanentProvince(e.target.value);
                       setPermanentCity("");
@@ -2228,8 +2194,7 @@ const Dashboard1 = (props) => {
                     name="permanentMunicipality"
                     value={person.permanentMunicipality || ""}
                     label="Select Municipality"
-                    onBlur={handleBlur}
-                    onChange={(e) => {
+                    onBlur={() => handleUpdate(person)} onChange={(e) => {
                       handleChange(e);
                       setPermanentCity(e.target.value);
                       setPermanentBarangay("");
@@ -2264,8 +2229,7 @@ const Dashboard1 = (props) => {
                     name="permanentBarangay"
                     value={person.permanentBarangay || ""}
                     label="Select Barangay"
-                    onBlur={handleBlur}
-                    onChange={(e) => {
+                    onBlur={() => handleUpdate(person)} onChange={(e) => {
                       handleChange(e);
                       setPermanentBarangay(e.target.value);
                       autoSave();
@@ -2299,8 +2263,7 @@ const Dashboard1 = (props) => {
                 placeholder="Enter your Permanent DSWD Household Number"
                 name="permanentDswdHouseholdNumber"
                 value={person.permanentDswdHouseholdNumber || ""}
-                onBlur={handleBlur}
-                onChange={handleChange}
+                onBlur={() => handleUpdate(person)} onChange={handleChange}
                 error={!!errors.permanentDswdHouseholdNumber}
                 helperText={errors.permanentDswdHouseholdNumber && "This field is required."}
               />

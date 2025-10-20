@@ -1,11 +1,23 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
 import { Box, Container, TextField, Button } from "@mui/material";
-import EaristLogo from "../assets/EaristLogo.png";
 import axios from "axios";
 import { FcPrint } from "react-icons/fc";
 import { useLocation } from "react-router-dom";
+import { SettingsContext } from "../App";
 
 const HealthRecord = () => {
+    const settings = useContext(SettingsContext); // ✅ Access the global settings
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+
+    useEffect(() => {
+        // ✅ Dynamically set logo from settings
+        if (settings?.logo_url) {
+            setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+        } else {
+            import("../assets/EaristLogo.png").then((img) => setFetchedLogo(img.default));
+        }
+    }, [settings]);
+
     const [userID, setUserID] = useState("");
     const [user, setUser] = useState("");
     const [userRole, setUserRole] = useState("");
@@ -369,16 +381,18 @@ const HealthRecord = () => {
                                             }}
                                         >
                                             <img
-                                                src={EaristLogo}
-                                                alt="Earist Logo"
+                                                src={fetchedLogo}
+                                                alt="School Logo"
                                                 style={{
-                                                    width: "120px",
-                                                    height: "120px",
-                                                    objectFit: "contain",
+                                                    width: "120px", // ✅ hardcoded width
+                                                    height: "120px", // ✅ hardcoded height
+                                                    borderRadius: "50%", // optional for circular look
+                                                    objectFit: "cover",
                                                     marginLeft: "10px",
-                                                    marginTop: "-5px",
+                                                    marginTop: "10px",
                                                 }}
                                             />
+
                                         </div>
 
                                         {/* ---------- CENTER: TEXT BLOCK ---------- */}
@@ -877,6 +891,7 @@ const HealthRecord = () => {
                                             display: "inline-block",
                                             borderBottom: "1px solid black",
                                             textTransform: "uppercase",
+                                            textAlign: "center",
                                             paddingBottom: "2px",
                                             minWidth: "250px", // adjust width as needed
                                         }}
@@ -894,7 +909,7 @@ const HealthRecord = () => {
                                             textAlign: "center",
                                         }}
                                     >
-                                        {person.age} years old
+                                        {person.age} 
                                     </span>
                                     , years old accept and understand that I am required to undergo a physical examination to determine my fitness and well-being as a student.
                                     I fully understand that the result will be held as confidential medical records and will be used by the University for my care and treatment. My health information cannot be released to third person except with my consent or unless

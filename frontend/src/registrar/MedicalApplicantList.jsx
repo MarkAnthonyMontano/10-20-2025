@@ -37,7 +37,7 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import HowToRegIcon from "@mui/icons-material/HowToReg";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import SchoolIcon from '@mui/icons-material/School';        // For Entrance Examination Scores
-import UploadFileIcon from '@mui/icons-material/UploadFile'; 
+import UploadFileIcon from '@mui/icons-material/UploadFile';
 
 const socket = io("http://localhost:5000");
 
@@ -66,14 +66,14 @@ const MedicalApplicantList = () => {
         navigate(`/medical_dashboard1?person_id=${person_id}`);
     };
 
-const tabs1 = [
-    { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
-    { label: "Applicant Form", to: "/medical_dashboard1", icon: <HowToRegIcon /> },
-    { label: "Submitted Documents", to: "/medical_requirements", icon: <UploadFileIcon /> }, // updated icon
-    { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
-    { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
-    { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
-];
+    const tabs1 = [
+        { label: "Medical Applicant List", to: "/medical_applicant_list", icon: <ListAltIcon /> },
+        { label: "Applicant Form", to: "/medical_dashboard1", icon: <HowToRegIcon /> },
+        { label: "Submitted Documents", to: "/medical_requirements", icon: <UploadFileIcon /> }, // updated icon
+        { label: "Medical History", to: "/medical_requirements_form", icon: <PersonIcon /> },
+        { label: "Dental Assessment", to: "/dental_assessment", icon: <DescriptionIcon /> },
+        { label: "Physical and Neurological Examination", to: "/physical_neuro_exam", icon: <SchoolIcon /> },
+    ];
 
     const navigate = useNavigate();
     const [activeStep, setActiveStep] = useState(0);
@@ -650,7 +650,7 @@ const tabs1 = [
             <tbody>
               ${filteredPersons.map(person => `
                 <tr>
-                  <td>${person.applicant_number ?? "N/A"}</td>
+                  <td>${person.student_number ?? "N/A"}</td>
                   <td>${person.last_name}, ${person.first_name} ${person.middle_name ?? ""} ${person.extension ?? ""}</td>
                   <td>${curriculumOptions.find(
             item => item.curriculum_id?.toString() === person.program?.toString()
@@ -689,7 +689,7 @@ const tabs1 = [
 
                     <TextField
                         variant="outlined"
-                        placeholder="Search Applicant Name / Email / Student"
+                        placeholder="Search Student Name / Email / Student"
                         size="small"
                         style={{ width: '450px' }}
                         value={searchQuery}
@@ -835,7 +835,7 @@ const tabs1 = [
                                 type="button"
                             >
                                 <FcPrint size={20} />
-                                Print Applicant List
+                                Print Student List
                             </button>
                         </Box>
 
@@ -888,7 +888,7 @@ const tabs1 = [
                                 <Box display="flex" justifyContent="space-between" alignItems="center">
                                     {/* Left: Total Count */}
                                     <Typography fontSize="14px" fontWeight="bold" color="white">
-                                        Total Applicants: {filteredPersons.length}
+                                        Total Students: {filteredPersons.length}
                                     </Typography>
 
                                     {/* Right: Pagination Controls */}
@@ -1239,7 +1239,7 @@ const tabs1 = [
                                 Submitted Medical Documents
                             </TableCell>
                             <TableCell sx={{ color: "white", textAlign: "center", width: "4%", py: 0.5, fontSize: "12px", border: "2px solid maroon" }}>
-                               Student Number
+                                Student Number
                             </TableCell>
                             <TableCell sx={{ color: "white", textAlign: "center", width: "25%", py: 0.5, fontSize: "12px", border: "2px solid maroon" }}>
                                 Name
@@ -1341,7 +1341,7 @@ const tabs1 = [
                                     }}
                                     onClick={() => handleRowClick(person.person_id)}
                                 >
-                                    {person.applicant_number ?? "N/A"}
+                                    {person.student_number ?? "N/A"}
                                 </TableCell>
 
                                 {/* Applicant Name */}
@@ -1378,74 +1378,45 @@ const tabs1 = [
 
 
 
-
                                 <TableCell
                                     sx={{
                                         border: "2px solid maroon",
                                         textAlign: "center",
-                                        verticalAlign: "middle",   // 🔑 force cell content to middle
+                                        verticalAlign: "middle",
                                         p: 0,
                                     }}
                                 >
-                                    <Box
-                                        sx={{
-                                            display: "flex",
-                                            justifyContent: "center",
-                                            alignItems: "center",
-                                            height: "100%",          // fill full cell height
-                                            minHeight: "42px",       // 🔑 uniform height para lahat pantay
-                                        }}
-                                    >
-                                        <Button
-                                            variant="outlined"
-                                            size="small"
-                                            onClick={() => handleOpenDialog(person)}
+                                    {person.submitted_medical === 1 ? (
+                                        <Box
                                             sx={{
-                                                width: "160px",
-                                                backgroundColor:
-                                                    person.submitted_documents === 1 &&
-                                                        person.registrar_status === 1 &&
-                                                        Array.isArray(person.missing_documents) &&
-                                                        person.missing_documents.length === 0
-                                                        ? "#4CAF50"
-                                                        : Array.isArray(person.missing_documents) &&
-                                                            person.missing_documents.length > 0
-                                                            ? "#FFD580"
-                                                            : "#D6F0FF",
-                                                borderColor: "maroon",
-                                                color:
-                                                    person.submitted_documents === 1 &&
-                                                        person.registrar_status === 1 &&
-                                                        Array.isArray(person.missing_documents) &&
-                                                        person.missing_documents.length === 0
-                                                        ? "white"
-                                                        : "black",
-                                                fontWeight: "bold",
-                                                fontSize: "0.875rem",
-                                                whiteSpace: "nowrap",
-                                                "&:hover": {
-                                                    backgroundColor:
-                                                        person.submitted_documents === 1 &&
-                                                            person.registrar_status === 1 &&
-                                                            Array.isArray(person.missing_documents) &&
-                                                            person.missing_documents.length === 0
-                                                            ? "#45A049"
-                                                            : Array.isArray(person.missing_documents) &&
-                                                                person.missing_documents.length > 0
-                                                                ? "#FFC04D"
-                                                                : "#B9E3FF",
-                                                },
+                                                background: "#4CAF50", // green background
+                                                color: "white",
+                                                borderRadius: 1,
+                                                p: 0.5,
+                                                display: "inline-block",
+                                                width: "90%", // optional - to make width uniform
+                                                mx: "auto",
                                             }}
                                         >
-                                            {person.submitted_documents === 1 &&
-                                                person.registrar_status === 1 &&
-                                                Array.isArray(person.missing_documents) &&
-                                                person.missing_documents.length === 0
-                                                ? "✅ Completed"
-                                                : "📋 Missing Docs"}
-                                        </Button>
-                                    </Box>
+                                            <Typography sx={{ fontWeight: "bold" }}>ON PROCESS</Typography>
+                                        </Box>
+                                    ) : (
+                                        <Box
+                                            sx={{
+                                                background: "#F44336", // red background
+                                                color: "white",
+                                                borderRadius: 1,
+                                                p: 0.5,
+                                                display: "inline-block",
+                                                width: "90%",
+                                                mx: "auto",
+                                            }}
+                                        >
+                                            <Typography sx={{ fontWeight: "bold" }}>NO SUBMITTED DOCUMENTS</Typography>
+                                        </Box>
+                                    )}
                                 </TableCell>
+
 
 
 

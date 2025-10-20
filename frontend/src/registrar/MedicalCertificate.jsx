@@ -1,12 +1,33 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
 import axios from "axios";
 import { Box, Container, Button, TextField, Typography } from "@mui/material";
-import EaristLogo from "../assets/EaristLogo.png";
+import { SettingsContext } from "../App";
 import { FcPrint } from "react-icons/fc";
 import { useLocation } from "react-router-dom";
 import Search from '@mui/icons-material/Search';
 
 const MedicalCertificate = () => {
+    const settings = useContext(SettingsContext);
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+    const [companyName, setCompanyName] = useState("");
+
+    useEffect(() => {
+        if (settings) {
+            // ✅ load dynamic logo
+            if (settings.logo_url) {
+                setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+            } else {
+                setFetchedLogo(EaristLogo);
+            }
+
+            // ✅ load dynamic name + address
+            if (settings.company_name) setCompanyName(settings.company_name);
+            if (settings.campus_address) setCampusAddress(settings.campus_address);
+        }
+    }, [settings]);
+
+
+
     const [studentNumber, setStudentNumber] = useState("");
     const [medicalData, setMedicalData] = useState(null);
 
@@ -181,7 +202,7 @@ const MedicalCertificate = () => {
             }
 
             .student-table {
-              margin-top: 10px !important;
+              margin-top: 20px !important;
             }
 
             input[type="checkbox"] {
@@ -424,9 +445,15 @@ const MedicalCertificate = () => {
                                 {/* Logo */}
                                 <div style={{ flexShrink: 0, marginRight: "20px" }}>
                                     <img
-                                        src={EaristLogo}
-                                        alt="Earist Logo"
-                                        style={{ width: "120px", height: "120px", objectFit: "contain", marginTop: "-30px" }}
+                                        src={fetchedLogo}
+                                        alt="School Logo"
+                                        style={{
+                                            width: "120px",   // ✅ hardcoded width
+                                            height: "120px",  // ✅ hardcoded height
+                                            borderRadius: "50%", // optional (use for circular look)
+                                            objectFit: "cover",
+                                            marginTop: "-30px",
+                                        }}
                                     />
                                 </div>
 
@@ -443,15 +470,16 @@ const MedicalCertificate = () => {
                                     </div>
 
                                     {/* Institute Name */}
-                                    <div style={{
-                                        textAlign: "center",
-                                        fontSize: "20px",
-                                        fontWeight: "bold",
-                                        color: "black",
-                                        fontFamily: "Arial, sans-serif",
-                                        marginBottom: "5px"
-                                    }}>
-                                        Eulogio "Amang" Rodriguez Institute of Science and Technology
+                                    <div
+                                        style={{
+                                            fontSize: "25px",
+                                            fontWeight: "bold",
+                                            color: "black",
+                                            fontFamily: "Times New Roman",
+                                            marginBottom: "5px",
+                                        }}
+                                    >
+                                        {companyName}
                                     </div>
 
                                     {/* Horizontal Line */}
@@ -808,10 +836,13 @@ const MedicalCertificate = () => {
                                     </td>
                                 </tr>
 
+                                <tr>
+                                    <td colSpan={40} style={{ borderBottom: "1px solid black", height: "14px" }}></td>
+                                </tr>
                             </tbody>
                         </table>
                     </Container>
-                    <hr style={{ border: "1px solid black", width: "100%" }} />
+
 
                     <Container>
 
@@ -837,9 +868,15 @@ const MedicalCertificate = () => {
                                 {/* Logo */}
                                 <div style={{ flexShrink: 0, marginRight: "20px" }}>
                                     <img
-                                        src={EaristLogo}
-                                        alt="Earist Logo"
-                                        style={{ width: "120px", height: "120px", objectFit: "contain", marginTop: "-30px" }}
+                                        src={fetchedLogo}
+                                        alt="School Logo"
+                                        style={{
+                                            width: "120px",   // ✅ hardcoded width
+                                            height: "120px",  // ✅ hardcoded height
+                                            borderRadius: "50%", // optional (use for circular look)
+                                            objectFit: "cover",
+                                            marginTop: "-30px",
+                                        }}
                                     />
                                 </div>
 
@@ -857,15 +894,16 @@ const MedicalCertificate = () => {
                                     </div>
 
                                     {/* Institute Name */}
-                                    <div style={{
-                                        textAlign: "center",
-                                        fontSize: "20px",
-                                        fontWeight: "bold",
-                                        color: "black",
-                                        fontFamily: "Arial, sans-serif",
-                                        marginBottom: "5px"
-                                    }}>
-                                        Eulogio "Amang" Rodriguez Institute of Science and Technology
+                                    <div
+                                        style={{
+                                            fontSize: "25px",
+                                            fontWeight: "bold",
+                                            color: "black",
+                                            fontFamily: "Times New Roman",
+                                            marginBottom: "5px",
+                                        }}
+                                    >
+                                        {companyName}
                                     </div>
 
                                     {/* Horizontal Line */}

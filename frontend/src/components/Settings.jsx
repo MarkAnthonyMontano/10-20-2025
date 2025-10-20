@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import SettingsIcon from "@mui/icons-material/Settings";
 
+
 function Settings({ onUpdate }) {
     const [companyName, setCompanyName] = useState("");
     const [logo, setLogo] = useState(null);

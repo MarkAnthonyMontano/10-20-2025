@@ -1,4 +1,5 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import { Box, Container, } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
 import axios from "axios";
@@ -6,6 +7,26 @@ import { FcPrint } from "react-icons/fc";
 import { useLocation } from "react-router-dom";
 
 const ECATApplicationForm = () => {
+  const settings = useContext(SettingsContext);
+  const [fetchedLogo, setFetchedLogo] = useState(EaristLogo); // ✅ fallback
+  const [companyName, setCompanyName] = useState("");
+
+  useEffect(() => {
+    if (settings) {
+      // ✅ load dynamic logo
+      if (settings.logo_url) {
+        setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+      } else {
+        setFetchedLogo(EaristLogo);
+      }
+
+      // ✅ load dynamic name + address
+      if (settings.company_name) setCompanyName(settings.company_name);
+      if (settings.campus_address) setCampusAddress(settings.campus_address);
+    }
+  }, [settings]);
+
+
   const [userID, setUserID] = useState("");
   const [user, setUser] = useState("");
   const [userRole, setUserRole] = useState("");
@@ -232,25 +253,6 @@ const ECATApplicationForm = () => {
   }
 
 
- // 🔒 Disable right-click
-  document.addEventListener('contextmenu', (e) => e.preventDefault());
-
-  // 🔒 Block DevTools shortcuts + Ctrl+P silently
-  document.addEventListener('keydown', (e) => {
-    const isBlockedKey =
-      e.key === 'F12' || // DevTools
-      e.key === 'F11' || // Fullscreen
-      (e.ctrlKey && e.shiftKey && (e.key.toLowerCase() === 'i' || e.key.toLowerCase() === 'j')) || // Ctrl+Shift+I/J
-      (e.ctrlKey && e.key.toLowerCase() === 'u') || // Ctrl+U (View Source)
-      (e.ctrlKey && e.key.toLowerCase() === 'p');   // Ctrl+P (Print)
-
-    if (isBlockedKey) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  });
-
-
   return (
 
     <Box sx={{ height: 'calc(95vh - 80px)', overflowY: 'auto', paddingRight: 1, backgroundColor: 'transparent' }}>
@@ -317,33 +319,82 @@ const ECATApplicationForm = () => {
               {/* LEFT - Logo */}
               <td colSpan={9} style={{ textAlign: "center" }}>
                 <img
-                  src={EaristLogo}
-                  alt="Earist Logo"
+                  src={fetchedLogo}
+                  alt="School Logo"
                   style={{
                     width: "120px",
                     height: "120px",
                     display: "block",
                     marginTop: "-7px",
+                    objectFit: "cover",
+                    borderRadius: "50%",
                   }}
                 />
               </td>
 
+
               {/* CENTER - School Info */}
-              <td colSpan={15} style={{
-                textAlign: "center",
-                fontFamily: "Arial",
-                fontSize: "10px",
-                lineHeight: "1.5",
-              }}>
-                <div style={{ fontSize: "12px", letterSpacing: "1px", marginLeft: "-60px" }}>
+              <td
+                colSpan={15}
+                style={{
+                  textAlign: "center",
+                  fontFamily: "Arial",
+                  fontSize: "10px",
+                  lineHeight: "1.5",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "12px",
+                    letterSpacing: "1px",
+                    marginLeft: "-60px",
+                  }}
+                >
                   Republic of the Philippines
                 </div>
-                <div style={{ fontSize: "12px", letterSpacing: "1px", marginLeft: "-60px" }}>
-                  <b>EULOGIO "AMANG" RODRIGUEZ</b>
-                </div>
-                <div style={{ fontSize: "12px", letterSpacing: "1px", marginLeft: "-60px" }}>
-                  <b>INSTITUTE OF SCIENCE AND TECHNOLOGY</b>
-                </div>
+
+                {/* ✅ Dynamically split company name into two lines */}
+                {companyName ? (
+                  (() => {
+                    const name = companyName.trim();
+                    const words = name.split(" ");
+
+                    // ✅ Split the name roughly in half (no hardcoded word)
+                    const middleIndex = Math.ceil(words.length / 2);
+                    const firstLine = words.slice(0, middleIndex).join(" ");
+                    const secondLine = words.slice(middleIndex).join(" ");
+
+                    return (
+                      <>
+                        <div
+                          style={{
+                            fontSize: "14px",
+                            letterSpacing: "1px",
+                            marginLeft: "-60px",
+                            fontFamily: "Times new roman"
+                          }}
+                        >
+                          <b>{firstLine}</b>
+                        </div>
+                        {secondLine && (
+                          <div
+                            style={{
+                              fontSize: "14px",
+                              letterSpacing: "1px",
+                              marginLeft: "-60px",
+                              fontFamily: "Times new roman"
+                            }}
+                          >
+                            <b>{secondLine}</b>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()
+                ) : (
+                  <div style={{ height: "24px" }}></div>
+                )}
+
 
                 {/* ✅ Only dynamic campus address */}
                 {campusAddress && (
@@ -719,13 +770,13 @@ const ECATApplicationForm = () => {
               <td colSpan={40}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
                   <b>Place of Birth:</b>
-                  <span style={{ flex: 1, borderBottom: "1px solid black", minWidth: "115px" }}> {person.birthPlace}</span>
+                  <span style={{ flex: 1, borderBottom: "1px solid black", minWidth: "110px" }}> {person.birthPlace}</span>
 
                   <b>Citizenship:</b>
-                  <span style={{ flex: 1, borderBottom: "1px solid black", minWidth: "115px" }}> {person.citizenship}</span>
+                  <span style={{ flex: 1, borderBottom: "1px solid black", minWidth: "110px" }}> {person.citizenship}</span>
 
                   <b>Religion:</b>
-                  <span style={{ flex: 1, borderBottom: "1px solid black", minWidth: "115px" }}>  {person.religion}</span>
+                  <span style={{ flex: 1, borderBottom: "1px solid black", minWidth: "110px" }}>  {person.religion}</span>
                 </div>
               </td>
             </tr>
@@ -750,7 +801,7 @@ const ECATApplicationForm = () => {
                   style={{
                     borderBottom: "1px solid black",
                     display: "inline-block",
-                    width: "303px",
+                    width: "316px",
                     marginLeft: "10px",
                   }}
                 >
@@ -767,7 +818,7 @@ const ECATApplicationForm = () => {
                   style={{
                     display: "inline-block",
                     borderBottom: "1px solid black",
-                    width: "83%",
+                    width: "84.50%",
                     verticalAlign: "bottom",
                   }}
                 >
@@ -1106,56 +1157,29 @@ const ECATApplicationForm = () => {
             </tr>
 
 
-            <tr style={{ fontFamily: "Times New Roman", fontSize: "12px", textAlign: "left" }}>
-              {/* Complete Address */}
-              <td colSpan={20}>
-                <b>Complete Address:</b>{" "}
+             <tr style={{ fontFamily: "Times New Roman", fontSize: "12px", textAlign: "left" }}>
+              <td colSpan={40}>
+                <b>Complete Address:</b>
                 <span
                   style={{
-                    display: "inline-block",
                     borderBottom: "1px solid black",
-                    width: "60%",
-                    position: "relative",
-                    paddingBottom: "5px",
+                    display: "inline-block",
+                    width: "231px",
                     marginLeft: "10px",
                   }}
                 >
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "-6px",
-                      width: "100%",
-                      textAlign: "center",
-                    }}
-                  >
-                    {person.completeAddress}
-                  </div>
+              
                 </span>
-              </td>
-
-
-              <td colSpan={20}>
-                <b>Learner's Reference No.:</b>{" "}
+                <b style={{ marginLeft: "10px" }}>Learner's Reference No.:</b>
                 <span
                   style={{
-                    display: "inline-block",
                     borderBottom: "1px solid black",
-                    width: "61%",
-                    position: "relative",
-                    paddingBottom: "10px",
-
+                    display: "inline-block",
+                    width: "268px",
+                    marginLeft: "10px",
                   }}
                 >
-                  <div
-                    style={{
-                      position: "absolute",
-                      marginTop: "-8px",
-                      width: "100%",
-                      textAlign: "center",
-                    }}
-                  >
-                    {person.lrnNumber}
-                  </div>
+                  {person.lrnNumber}
                 </span>
               </td>
             </tr>

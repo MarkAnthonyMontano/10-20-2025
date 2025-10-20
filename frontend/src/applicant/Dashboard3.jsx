@@ -91,12 +91,28 @@ const Dashboard3 = (props) => {
   // Do not alter
   const handleUpdate = async (updatedPerson) => {
     try {
-      await axios.put(`http://localhost:5000/api/person/${userID}`, updatedPerson);
-      console.log("Auto-saved");
+      // ✅ Check if data exists before sending
+      if (!updatedPerson || Object.keys(updatedPerson).length === 0) {
+        console.warn("⚠️ No data to update — skipping PUT request.");
+        return;
+      }
+
+      console.log("🧠 Sending update:", updatedPerson);
+
+      const response = await axios.put(
+        `http://localhost:5000/api/person/${userID}`,
+        updatedPerson
+      );
+
+      console.log("✅ Auto-saved successfully:", response.data);
     } catch (error) {
-      console.error("Auto-save failed:", error);
+      console.error(
+        "❌ Auto-save failed:",
+        error.response?.data || error.message
+      );
     }
   };
+
 
   // Real-time save on every character typed
   const handleChange = (e) => {
@@ -343,80 +359,80 @@ const Dashboard3 = (props) => {
         </Box>
       </Box>
 
-     {/* Cards Section */}
-<Box
-  sx={{
-    display: "flex",
-    flexWrap: "wrap",
-    gap: 2,
-    mt: 2,
-    pb: 1,
-    justifyContent: "center", // Centers all cards horizontally
-  }}
->
-  {links.map((lnk, i) => (
-    <motion.div
-      key={i}
-      style={{ flex: "0 0 calc(30% - 16px)" }}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: i * 0.1, duration: 0.4 }}
-    >
-      <Card
+      {/* Cards Section */}
+      <Box
         sx={{
-          minHeight: 60,
-          borderRadius: 2,
-          border: "2px solid #6D2323",
-          backgroundColor: "#fff",
           display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          p: 1.5,
-          cursor: "pointer",
-          transition: "all 0.3s ease-in-out",
-          "&:hover": {
-            transform: "scale(1.05)",
-            backgroundColor: "#6D2323", // ✅ background becomes maroon
-            "& .card-text": {
-              color: "#fff", // ✅ text becomes white
-            },
-            "& .card-icon": {
-              color: "#fff", // ✅ icon becomes white
-            },
-          },
-        }}
-        onClick={() => {
-          if (lnk.onClick) {
-            lnk.onClick(); // run handler
-          } else if (lnk.to) {
-            navigate(lnk.to); // navigate if it has a `to`
-          }
+          flexWrap: "wrap",
+          gap: 2,
+          mt: 2,
+          pb: 1,
+          justifyContent: "center", // Centers all cards horizontally
         }}
       >
-        {/* Icon */}
-        <PictureAsPdfIcon
-          className="card-icon"
-          sx={{ fontSize: 35, color: "#6D2323", mr: 1.5 }}
-        />
+        {links.map((lnk, i) => (
+          <motion.div
+            key={i}
+            style={{ flex: "0 0 calc(30% - 16px)" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1, duration: 0.4 }}
+          >
+            <Card
+              sx={{
+                minHeight: 60,
+                borderRadius: 2,
+                border: "2px solid #6D2323",
+                backgroundColor: "#fff",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                p: 1.5,
+                cursor: "pointer",
+                transition: "all 0.3s ease-in-out",
+                "&:hover": {
+                  transform: "scale(1.05)",
+                  backgroundColor: "#6D2323", // ✅ background becomes maroon
+                  "& .card-text": {
+                    color: "#fff", // ✅ text becomes white
+                  },
+                  "& .card-icon": {
+                    color: "#fff", // ✅ icon becomes white
+                  },
+                },
+              }}
+              onClick={() => {
+                if (lnk.onClick) {
+                  lnk.onClick(); // run handler
+                } else if (lnk.to) {
+                  navigate(lnk.to); // navigate if it has a `to`
+                }
+              }}
+            >
+              {/* Icon */}
+              <PictureAsPdfIcon
+                className="card-icon"
+                sx={{ fontSize: 35, color: "#6D2323", mr: 1.5 }}
+              />
 
-        {/* Label */}
-        <Typography
-          className="card-text"
-          sx={{
-            color: "#6D2323",
-            fontFamily: "Arial",
-            fontWeight: "bold",
-            fontSize: "0.85rem",
-          }}
-        >
-          {lnk.label}
-        </Typography>
-      </Card>
-    </motion.div>
-  ))}
-</Box>
+              {/* Label */}
+              <Typography
+                className="card-text"
+                sx={{
+                  color: "#6D2323",
+                  fontFamily: "Arial",
+                  fontWeight: "bold",
+                  fontSize: "0.85rem",
+                }}
+              >
+                {lnk.label}
+              </Typography>
+            </Card>
+          </motion.div>
+        ))}
+      </Box>
 
 
       <Container>
@@ -528,7 +544,8 @@ const Dashboard3 = (props) => {
                       value={person.schoolLevel ?? ""}
                       label="School Level"
                       onChange={handleChange}
-                      onBlur={handleBlur}
+                      onBlur={() => handleUpdate(person)}
+
                     >
                       <MenuItem value="">
                         <em>Select School Level</em>
@@ -561,7 +578,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter School Last Attended"
                   value={person.schoolLastAttended}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.schoolLastAttended}
                   helperText={errors.schoolLastAttended ? "This field is required." : ""}
                 />
@@ -579,7 +597,8 @@ const Dashboard3 = (props) => {
                   value={person.schoolAddress}
                   onChange={handleChange}
                   placeholder="Enter your School Address"
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.schoolAddress}
                   helperText={errors.schoolAddress ? "This field is required." : ""}
                 />
@@ -597,7 +616,8 @@ const Dashboard3 = (props) => {
                   value={person.courseProgram}
                   placeholder="Enter your Course Program"
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.courseProgram}
                   helperText={errors.courseProgram ? "This field is required." : ""}
                 />
@@ -623,7 +643,8 @@ const Dashboard3 = (props) => {
                   value={person.honor}
                   placeholder="Enter your Honor"
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.honor}
                   helperText={errors.honor ? "This field is required." : ""}
                 />
@@ -641,7 +662,8 @@ const Dashboard3 = (props) => {
                   value={person.generalAverage}
                   placeholder="Enter your General Average"
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.generalAverage}
                   helperText={errors.generalAverage ? "This field is required." : ""}
                 />
@@ -659,7 +681,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter your Year Graduated"
                   value={person.yearGraduated}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.yearGraduated}
                   helperText={errors.yearGraduated ? "This field is required." : ""}
                 />
@@ -695,7 +718,8 @@ const Dashboard3 = (props) => {
                     value={person.schoolLevel1 ?? ""}
                     label="School Level"
                     onChange={handleChange}
-                    onBlur={handleBlur}
+                    onBlur={() => handleUpdate(person)}
+
                   >
                     <MenuItem value=""><em>Select School Level</em></MenuItem>
                     <MenuItem value="High School/Junior High School">High School/Junior High School</MenuItem>
@@ -724,7 +748,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter School Last Attended"
                   value={person.schoolLastAttended1}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.schoolLastAttended1}
                   helperText={errors.schoolLastAttended1 ? "This field is required." : ""}
                 />
@@ -743,7 +768,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter your School Address"
                   value={person.schoolAddress1}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.schoolAddress1}
                   helperText={errors.schoolAddress1 ? "This field is required." : ""}
                 />
@@ -762,7 +788,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter your Course Program"
                   value={person.courseProgram1}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.courseProgram1}
                   helperText={errors.courseProgram1 ? "This field is required." : ""}
                 />
@@ -789,7 +816,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter your Honor"
                   value={person.honor1}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.honor1}
                   helperText={errors.honor1 ? "This field is required." : ""}
                 />
@@ -808,7 +836,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter your General Average"
                   value={person.generalAverage1}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.generalAverage1}
                   helperText={errors.generalAverage1 ? "This field is required." : ""}
                 />
@@ -827,7 +856,8 @@ const Dashboard3 = (props) => {
                   placeholder="Enter your Year Graduated"
                   value={person.yearGraduated1}
                   onChange={handleChange}
-                  onBlur={handleBlur}
+                  onBlur={() => handleUpdate(person)}
+
                   error={errors.yearGraduated1}
                   helperText={errors.yearGraduated1 ? "This field is required." : ""}
                 />
@@ -850,7 +880,8 @@ const Dashboard3 = (props) => {
                 value={person.strand ?? ""}
                 label="Strand"
                 onChange={handleChange}
-                onBlur={handleBlur}
+                onBlur={() => handleUpdate(person)}
+
               >
                 <MenuItem value="">
                   <em>Select Strand</em>

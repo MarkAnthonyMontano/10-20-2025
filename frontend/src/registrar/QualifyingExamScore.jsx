@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from 'axios';
 import {
     Box,
@@ -45,6 +46,31 @@ const socket = io("http://localhost:5000");
 
 
 const QualifyingExamScore = () => {
+    const settings = useContext(SettingsContext);
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+    const [companyName, setCompanyName] = useState("");
+
+    useEffect(() => {
+        if (settings) {
+            // ✅ load dynamic logo
+            if (settings.logo_url) {
+                setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+            } else {
+                setFetchedLogo(EaristLogo);
+            }
+
+            // ✅ load dynamic name + address
+            if (settings.company_name) setCompanyName(settings.company_name);
+            if (settings.campus_address) setCampusAddress(settings.campus_address);
+        }
+    }, [settings]);
+
+    const words = companyName.trim().split(" ");
+    const middle = Math.ceil(words.length / 2);
+    const firstLine = words.slice(0, middle).join(" ");
+    const secondLine = words.slice(middle).join(" ");
+
+
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const queryPersonId = (queryParams.get("person_id") || "").trim();
@@ -476,95 +502,107 @@ const QualifyingExamScore = () => {
 
 
     const printDiv = () => {
-        // Pick address based on selected campus
+        // ✅ Determine campus address dynamically
         let campusAddress = "";
         if (person?.campus === "0") {
-            campusAddress = "Nagtahan St. Sampaloc, Manila";
+            campusAddress = settings?.campus_address || "Manila Campus";
         } else if (person?.campus === "1") {
-            campusAddress = "Blk. 3 Lot 2, 5 Congressional Rd, General Mariano Alvarez";
+            campusAddress = settings?.campus_address || "Cavite Campus";
         }
 
+        // ✅ Dynamic logo and company name
+        const logoSrc = fetchedLogo || EaristLogo;
+        const name = companyName?.trim() || ""; // no hardcoded fallback
+
+        // ✅ Split the name into 2 lines automatically
+        const words = name.split(" ");
+        const middle = Math.ceil(words.length / 2);
+        const firstLine = words.slice(0, middle).join(" ");
+        const secondLine = words.slice(middle).join(" ");
+
+        // ✅ Generate printable window
         const newWin = window.open("", "Print-Window");
         newWin.document.open();
         newWin.document.write(`
-      <html>
-        <head>
-          <title>Applicant List</title>
-          <style>
-            @page {
-              size: A4;
-              margin: 10mm;
+    <html>
+      <head>
+        <title>Qualifying Examination Score</title>
+        <style>
+          @page { size: A4; margin: 10mm; }
+          body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+          .print-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+          }
+          .print-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+          }
+          .print-header img {
+            position: absolute;
+            left: 0;
+            margin-left: 10px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+      
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+          }
+          th, td {
+            border: 0.5px solid black;
+            padding: 4px 6px;
+            font-size: 12px;
+            text-align: center;
+          }
+          th {
+            background-color: #800000;
+            color: white;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+        </style>
+      </head>
+      <body onload="setTimeout(() => { window.print(); window.close(); }, 500)">
+        <div class="print-container">
+          <!-- ✅ Header -->
+          <div class="print-header">
+            <img src="${logoSrc}" alt="School Logo" />
+            <div>
+              <div>Republic of the Philippines</div>
+              ${name
+                ? `
+                    <b style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                      ${firstLine}
+                    </b>
+                    ${secondLine
+                    ? `<div style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                             <b>${secondLine}</b>
+                           </div>`
+                    : ""
+                }
+                  `
+                : ""
             }
-            body {
-              font-family: Arial, sans-serif;
-              margin: 0;
-              padding: 0;
-            }
-            .print-container {
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              text-align: center;
-            }
-            .print-header {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              position: relative;
-              width: 100%;
-            }
-            .print-header img {
-              position: absolute;
-              left: 0;
-              margin-left: 10px;
-              width: 120px;
-              height: 120px;
-            }
-            table {
-              border-collapse: collapse;
-              width: 100%;
-              margin-top: 20px;
-            }
-            th, td {
-              border: 0.5px solid black;
-              padding: 4px 6px;
-              font-size: 12px;
-              text-align: center;
-            }
-            th {
-              background-color: #800000;
-              color: white;
-              -webkit-print-color-adjust: exact;
-              print-color-adjust: exact;
-            }
-          </style>
-        </head>
-<body onload="setTimeout(() => { window.print(); window.close(); }, 500)">
-
-          <div class="print-container">
-  
-            <!-- Header -->
-            <div class="print-header">
-              <img src="${EaristLogo}" alt="Earist Logo" 
-                   style="width: 125px; height: 125px;" />
-              <div>
-                <div>Republic of the Philippines</div>
-                <b style="letter-spacing: 1px; font-size: 20px;">
-                  Eulogio "Amang" Rodriguez
+              <div style="font-size: 12px;">${campusAddress}</div>
+              <div style="margin-top: 30px;">
+                <b style="font-size: 24px; letter-spacing: 1px;">
+                  QUALIFYING EXAMINATION SCORE
                 </b>
-                <div style="letter-spacing: 1px; font-size: 20px;">
-                  <b>Institute of Science and Technology</b>
-                </div>
-                <div>${campusAddress}</div>
-                <div style="margin-top: 30px;">
-                  <b style="font-size: 24px; letter-spacing: 1px;">
-                    QUALIFYING EXAMINATION SCORE
-                  </b>
-                </div>
               </div>
             </div>
+          </div>
 
-          <!-- Table -->
+          <!-- ✅ Table -->
           <table>
             <thead>
               <tr>
@@ -575,34 +613,42 @@ const QualifyingExamScore = () => {
                 <th style="width:7%">Qualifying Interview Score</th>
                 <th style="width:7%">Total Ave</th>
                 <th style="width:7%">Status</th>
-     
               </tr>
             </thead>
             <tbody>
-            ${filteredPersons.map(person => {
-            const qualifyingExam = editScores[person.person_id]?.qualifying_exam_score ?? person.qualifying_exam_score ?? 0;
-            const qualifyingInterview = editScores[person.person_id]?.qualifying_interview_score ?? person.qualifying_interview_score ?? 0;
-            const computedTotalAve = (Number(qualifyingExam) + Number(qualifyingInterview)) / 2;
+              ${filteredPersons
+                .map((person) => {
+                    const qualifyingExam =
+                        editScores[person.person_id]?.qualifying_exam_score ??
+                        person.qualifying_exam_score ??
+                        0;
+                    const qualifyingInterview =
+                        editScores[person.person_id]?.qualifying_interview_score ??
+                        person.qualifying_interview_score ??
+                        0;
+                    const computedTotalAve =
+                        (Number(qualifyingExam) + Number(qualifyingInterview)) / 2;
 
-            return `
-    <tr>
-      <td>${person.applicant_number ?? "N/A"}</td>
-      <td class="name-col">${person.last_name}, ${person.first_name} ${person.middle_name ?? ""} ${person.extension ?? ""}</td>
-      <td>${curriculumOptions.find(
-                item => item.curriculum_id?.toString() === person.program?.toString()
-            )?.program_code ?? "N/A"}</td>
-      <td>${qualifyingExam}</td>
-      <td>${qualifyingInterview}</td>
-      <td>${computedTotalAve}</td>
-      <td>${person.college_approval_status ?? "N/A"}</td>
-
-    </tr>
-  `;
-        }).join("")}
-
+                    return `
+                    <tr>
+                      <td>${person.applicant_number ?? "N/A"}</td>
+                      <td class="name-col">${person.last_name}, ${person.first_name} ${person.middle_name ?? ""} ${person.extension ?? ""}</td>
+                      <td>${curriculumOptions.find(
+                        (item) =>
+                            item.curriculum_id?.toString() ===
+                            person.program?.toString()
+                    )?.program_code ?? "N/A"
+                        }</td>
+                      <td>${qualifyingExam}</td>
+                      <td>${qualifyingInterview}</td>
+                      <td>${computedTotalAve.toFixed(2)}</td>
+                      <td>${person.college_approval_status ?? "N/A"}</td>
+                    </tr>
+                  `;
+                })
+                .join("")}
             </tbody>
           </table>
-
         </div>
       </body>
     </html>
@@ -698,8 +744,8 @@ const QualifyingExamScore = () => {
 
 
     const handleScoreChange = (person, field, value) => {
-        // 1️⃣ Update local state immediately for instant UI feedback
-        setEditScores(prev => ({
+        // 1️⃣ Update local state for instant UI feedback
+        setEditScores((prev) => ({
             ...prev,
             [person.person_id]: {
                 ...prev[person.person_id],
@@ -707,7 +753,7 @@ const QualifyingExamScore = () => {
             },
         }));
 
-        // 2️⃣ Build updated scores
+        // 2️⃣ Prepare updated scores
         const updatedScores = {
             qualifying_exam_score:
                 field === "qualifying_exam_score"
@@ -723,29 +769,28 @@ const QualifyingExamScore = () => {
                         0),
         };
 
-        // ✅ Clear any previous debounce timer for this applicant
+        // 3️⃣ Cancel any previous debounce for this applicant
         if (debounceTimers[person.applicant_number]) {
             clearTimeout(debounceTimers[person.applicant_number]);
         }
 
-        // 3️⃣ Wait 800ms after user stops typing, then send PUT request
+        // 4️⃣ Set new debounce timer
         debounceTimers[person.applicant_number] = setTimeout(async () => {
             const payload = {
+                applicant_number: person.applicant_number,
                 qualifying_exam_score: updatedScores.qualifying_exam_score,
                 qualifying_interview_score: updatedScores.qualifying_interview_score,
-                user_person_id: localStorage.getItem("user_person_id"), // include actor info
+                user_person_id: localStorage.getItem("person_id"),
             };
 
             try {
-                await axios.put(
-                    `http://localhost:5000/api/interview/${person.applicant_number}`,
-                    payload
-                );
-                console.log("✅ Auto-saved qualifying/interview score:", payload);
+                // ✅ Make ONE stable save call — not multiple
+                await axios.post("http://localhost:5000/api/interview/save", payload);
+                console.log("✅ Saved qualifying/interview scores once:", payload);
             } catch (err) {
                 console.error("❌ Auto-save error:", err.response?.data || err.message);
             }
-        }, 800); // waits until user stops typing for 0.8 seconds
+        }, 1500); // Increased debounce to 1.5s to prevent overlap
     };
 
     const [customCount, setCustomCount] = useState(0);

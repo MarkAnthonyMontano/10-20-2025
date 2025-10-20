@@ -1,4 +1,5 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from "axios";
 import { Box, Container, } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
@@ -8,6 +9,30 @@ import { useLocation } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 
 const StudentAdmissionFormProcess = () => {
+  const settings = useContext(SettingsContext);
+  const [fetchedLogo, setFetchedLogo] = useState(null);
+  const [companyName, setCompanyName] = useState("");
+
+  useEffect(() => {
+    if (settings) {
+      // ✅ load dynamic logo
+      if (settings.logo_url) {
+        setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+      } else {
+        setFetchedLogo(EaristLogo);
+      }
+
+      // ✅ load dynamic name + address
+      if (settings.company_name) setCompanyName(settings.company_name);
+      if (settings.campus_address) setCampusAddress(settings.campus_address);
+    }
+  }, [settings]);
+
+    const words = companyName.trim().split(" ");
+    const middleIndex = Math.ceil(words.length / 2);
+    const firstLine = words.slice(0, middleIndex).join(" ");
+    const secondLine = words.slice(middleIndex).join(" ");
+
 
   const [userID, setUserID] = useState("");
   const [user, setUser] = useState("");
@@ -260,7 +285,6 @@ const StudentAdmissionFormProcess = () => {
 
 
 
-
   return (
     <Box sx={{ height: 'calc(95vh - 80px)', overflowY: 'auto', paddingRight: 1, backgroundColor: 'transparent' }}>
       <Container>
@@ -324,14 +348,16 @@ const StudentAdmissionFormProcess = () => {
                 {/* Logo (Left Side) */}
                 <div style={{ flexShrink: 0 }}>
                   <img
-                    src={EaristLogo}
-                    alt="Earist Logo"
+                    src={fetchedLogo}
+                    alt="School Logo"
                     style={{
                       width: "120px",
                       height: "120px",
-                      objectFit: "contain",
+                      objectFit: "cover",
                       marginLeft: "10px",
                       marginTop: "-25px",
+                      borderRadius: "50%", // ✅ Makes it perfectly circular
+
                     }}
                   />
                 </div>
@@ -354,12 +380,26 @@ const StudentAdmissionFormProcess = () => {
                   >
                     Republic of the Philippines
                   </div>
-                  <div style={{ fontFamily: "Arial", letterSpacing: "2px" }}>
-                    <b>EULOGIO "AMANG" RODRIGUEZ </b>
+                  <div
+                    style={{
+                      fontFamily: "Times new roman",
+                      letterSpacing: "2px",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {firstLine}
                   </div>
-                  <div style={{ fontFamily: "Arial", letterSpacing: "2px" }}>
-                    <b>INSTITUTE OF SCIENCE AND TECHNOLOGY</b>
-                  </div>
+                  {secondLine && (
+                    <div
+                      style={{
+                        fontFamily: "Times new roman",
+                        letterSpacing: "2px",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      {secondLine}
+                    </div>
+                  )}
                   {campusAddress && (
                     <div style={{ fontSize: "12px", letterSpacing: "1px", fontFamily: "Arial" }}>
                       {campusAddress}
@@ -1074,14 +1114,16 @@ const StudentAdmissionFormProcess = () => {
                 {/* Logo (Left Side) */}
                 <div style={{ flexShrink: 0 }}>
                   <img
-                    src={EaristLogo}
-                    alt="Earist Logo"
+                    src={fetchedLogo}
+                    alt="School Logo"
                     style={{
                       width: "120px",
                       height: "120px",
-                      objectFit: "contain",
+                      objectFit: "cover",
                       marginLeft: "10px",
                       marginTop: "-25px",
+                      borderRadius: "50%", // ✅ Makes it perfectly circular
+
                     }}
                   />
                 </div>
@@ -1104,12 +1146,26 @@ const StudentAdmissionFormProcess = () => {
                   >
                     Republic of the Philippines
                   </div>
-                  <div style={{ fontFamily: "Arial", letterSpacing: "2px" }}>
-                    <b>EULOGIO "AMANG" RODRIGUEZ </b>
+                  <div
+                    style={{
+                      fontFamily: "Times new roman",
+                      letterSpacing: "2px",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {firstLine}
                   </div>
-                  <div style={{ fontFamily: "Arial", letterSpacing: "2px" }}>
-                    <b>INSTITUTE OF SCIENCE AND TECHNOLOGY</b>
-                  </div>
+                  {secondLine && (
+                    <div
+                      style={{
+                        fontFamily: "Times new roman",
+                        letterSpacing: "2px",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      {secondLine}
+                    </div>
+                  )}
                   {campusAddress && (
                     <div style={{ fontSize: "12px", letterSpacing: "1px", fontFamily: "Arial" }}>
                       {campusAddress}

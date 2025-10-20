@@ -1,4 +1,5 @@
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from "axios";
 import { Box, Container, } from "@mui/material";
 import EaristLogo from "../assets/EaristLogo.png";
@@ -7,6 +8,25 @@ import { useLocation } from "react-router-dom";
 
 
 const PersonalDataForm = () => {
+    const settings = useContext(SettingsContext);
+    const [fetchedLogo, setFetchedLogo] = useState(null);
+    const [companyName, setCompanyName] = useState("");
+
+    useEffect(() => {
+        if (settings) {
+            // ✅ load dynamic logo
+            if (settings.logo_url) {
+                setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+            } else {
+                setFetchedLogo(EaristLogo);
+            }
+
+            // ✅ load dynamic name + address
+            if (settings.company_name) setCompanyName(settings.company_name);
+            if (settings.campus_address) setCampusAddress(settings.campus_address);
+        }
+    }, [settings]);
+
     const [userID, setUserID] = useState("");
     const [user, setUser] = useState("");
     const [userRole, setUserRole] = useState("");
@@ -334,9 +354,17 @@ const PersonalDataForm = () => {
                                 {/* Logo */}
                                 <div style={{ flexShrink: 0, marginRight: "20px" }}>
                                     <img
-                                        src={EaristLogo}
-                                        alt="Earist Logo"
-                                        style={{ width: "120px", height: "120px", objectFit: "contain" }}
+                                        src={fetchedLogo}
+                                        alt="School Logo"
+                                        style={{
+                                            width: "120px",
+                                            height: "120px",
+                                            objectFit: "cover",   // ✅ ensures image fills the circle cleanly
+                                            borderRadius: "50%",  // ✅ makes it circular
+                                        
+                                            marginLeft: "10px",
+                                            marginTop: "-25px",
+                                        }}
                                     />
                                 </div>
 
@@ -355,13 +383,13 @@ const PersonalDataForm = () => {
                                     {/* Institute Name */}
                                     <div style={{
                                         textAlign: "center",
-                                        fontSize: "20px",
+                                        fontSize: "23px",
                                         fontWeight: "bold",
                                         color: "black",
-                                        fontFamily: "Arial, sans-serif",
+                                        fontFamily: "Times new roman",
                                         marginBottom: "5px"
                                     }}>
-                                        Eulogio "Amang" Rodriguez Institute of Science and Technology
+                                        {companyName}
                                     </div>
 
                                     {/* Horizontal Line */}
@@ -376,14 +404,14 @@ const PersonalDataForm = () => {
                                         fontWeight: "bold",
                                         fontFamily: "Arial, sans-serif",
                                         marginLeft: "-130px",
+                                        marginTop: "-10px"
                                     }}>
                                         OFFICE OF STUDENT AFFAIRS AND SERVICES
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <br />
-
+              
                     </Container>
 
 
@@ -2143,61 +2171,7 @@ const PersonalDataForm = () => {
 
                                     </td>
 
-                                    {/* PERMANENT CONTACT NUMBER */}
-                                    <td colSpan={10} style={{
-                                        border: "1px solid black",
-                                        textAlign: "left",
-                                        padding: "2px",  // Reduced padding to fit in 10px height
-                                        fontWeight: "bold",
-                                        fontSize: "12px"
-                                    }}>
-
-
-                                    </td>
-                                </tr>
-
-
-
-
-                                <tr style={{ height: "5px" }}>
-
-                                    <td colSpan={7} style={{
-                                        border: "1px solid black",
-                                        textAlign: "right",
-                                        padding: "2px",  // Reduced padding to fit in 10px height
-                                        fontWeight: "bold",
-                                        fontFamily: "Times new Roman",
-                                        fontSize: "15px"
-                                    }}>
-                                        6.
-
-                                    </td>
-
-
-                                    {/* GIVEN NAME */}
-                                    <td colSpan={13} style={{
-                                        border: "1px solid black",
-                                        textAlign: "left",
-                                        padding: "2px",  // Reduced padding to fit in 10px height
-                                        fontWeight: "bold",
-                                        fontSize: "12px"
-                                    }}>
-
-
-                                    </td>
-
-                                    {/* MIDDLE NAME */}
-                                    <td colSpan={10} style={{
-                                        border: "1px solid black",
-                                        textAlign: "left",
-                                        padding: "2px",  // Reduced padding to fit in 10px height
-                                        fontWeight: "bold",
-                                        fontSize: "12px"
-                                    }}>
-
-
-                                    </td>
-
+                                   
                                     {/* PERMANENT CONTACT NUMBER */}
                                     <td colSpan={10} style={{
                                         border: "1px solid black",
@@ -2212,9 +2186,12 @@ const PersonalDataForm = () => {
                                             maximumFractionDigits: 2
                                         })}
                                     </td>
-
                                 </tr>
 
+
+
+
+                             
 
 
                             </tbody>

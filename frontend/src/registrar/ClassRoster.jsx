@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { SettingsContext } from "../App";
 import axios from 'axios';
 import {
   Box,
@@ -20,6 +21,25 @@ import { FcPrint } from "react-icons/fc";
 import EaristLogo from "../assets/EaristLogo.png";
 
 const ClassRoster = () => {
+  const settings = useContext(SettingsContext);
+  const [fetchedLogo, setFetchedLogo] = useState(null);
+  const [companyName, setCompanyName] = useState("");
+
+  useEffect(() => {
+    if (settings) {
+      // ✅ load dynamic logo
+      if (settings.logo_url) {
+        setFetchedLogo(`http://localhost:5000${settings.logo_url}`);
+      } else {
+        setFetchedLogo(EaristLogo);
+      }
+
+      // ✅ load dynamic name + address
+      if (settings.company_name) setCompanyName(settings.company_name);
+      if (settings.campus_address) setCampusAddress(settings.campus_address);
+    }
+  }, [settings]);
+
   const [userID, setUserID] = useState("");
   const [user, setUser] = useState("");
   const [userRole, setUserRole] = useState("");
@@ -239,150 +259,151 @@ const ClassRoster = () => {
   );
 
   const printDiv = () => {
-    let campusAddress = "";
-    if (selectedCampus === "0") {
-      campusAddress = "Nagtahan St. Sampaloc, Manila";
-    } else if (selectedCampus === "1") {
-      campusAddress = "Blk. 3 Lot 2, 5 Congressional Rd, General Mariano Alvarez";
-    }
+  let campusAddress = "";
+  if (selectedCampus === "0") {
+    campusAddress = "Nagtahan St. Sampaloc, Manila";
+  } else if (selectedCampus === "1") {
+    campusAddress = "Blk. 3 Lot 2, 5 Congressional Rd, General Mariano Alvarez";
+  }
 
-    const newWin = window.open("", "Print-Window");
-    newWin.document.open();
-    newWin.document.write(`
-    <html>
-      <head>
-        <title>Student List</title>
-        <style>
-          @page {
-            size: A4;
-            margin: 10mm;
-          }
-          body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-          }
-          .print-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-          }
-          .print-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100%;
-          }
-          .print-header img {
-            position: absolute;
-            left: 0;
-            margin-left: 10px;
-            width: 120px;
-            height: 120px;
-          }
-          table {
-            border-collapse: collapse;
-            width: 100%;
-            scale: 0.95;
-            margin-top: 20px;
-          }
-          th{
-            text-align: center;
-          }
+  // ✅ Dynamic name and logo
+  const logoSrc = fetchedLogo || EaristLogo;
+  const name = companyName?.trim() || "Eulogio Amang Rodriguez Institute of Science and Technology";
 
-          .name{
-            min-width: 180px
-          }
-          .year-level{
-            min-width: 60px
-          }
-          .semester{
-            min-width: 80px;
-          }
+  // ✅ Split into two lines
+  const words = name.split(" ");
+  const middle = Math.ceil(words.length / 2);
+  const firstLine = words.slice(0, middle).join(" ");
+  const secondLine = words.slice(middle).join(" ");
+
+  const newWin = window.open("", "Print-Window");
+  newWin.document.open();
+  newWin.document.write(`
+  <html>
+    <head>
+      <title>Student List</title>
+      <style>
+        @page { size: A4; margin: 10mm; }
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+        }
+        .print-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .print-header {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          width: 100%;
+        }
+        .print-header img {
+          position: absolute;
+          left: 0;
+          margin-left: 10px;
+          width: 120px;
+          height: 120px;
+          border-radius: 50%;
+          object-fit: cover;
           
-          
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          scale: 0.95;
+          margin-top: 20px;
+        }
+        th {
+          text-align: center;
+        }
+        .name { min-width: 180px; }
+        .year-level { min-width: 60px; }
+        .semester { min-width: 80px; }
+        th, td {
+          border: 0.5px solid black;
+          padding: 4px 6px;
+          font-size: 12px;
+        }
+        th {
+          background-color: #800000;
+          color: white;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      </style>
+    </head>
+    <body onload="window.print(); setTimeout(() => window.close(), 100);">
+      <div class="print-container">
 
-          th, td {
-            border: 0.5px solid black;
-            padding: 4px 6px;
-            font-size: 12px;
-          }
-          th {
-            background-color: #800000;
-            color: white;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-          }
-        </style>
-      </head>
-      <body onload="window.print(); setTimeout(() => window.close(), 100);">
-        <div class="print-container">
-        
-          <!-- Header -->
-          <div class="print-header">
-            <img src="${EaristLogo}" alt="Earist Logo" style="margin-top: -30px;"/>
-            <div style="margin-top: 10px;">
-              <div>Republic of the Philippines</div>
-              <b style="letter-spacing: 1px; font-size: 20px;">
-                Eulogio "Amang" Rodriguez
+        <!-- Header -->
+        <div class="print-header">
+          <img src="${logoSrc}" alt="School Logo" style="margin-top: -30px;"/>
+          <div style="margin-top: 10px;">
+            <div>Republic of the Philippines</div>
+            <b style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+              ${firstLine}
+            </b>
+            ${secondLine ? `
+              <div style="letter-spacing: 1px; font-size: 20px; font-family: 'Times New Roman', serif;">
+                <b>${secondLine}</b>
+              </div>` : ""}
+            <div>${campusAddress}</div>
+            <div style="margin-top: 30px;">
+              <b style="font-size: 20px; letter-spacing: 1px;">
+                STUDENT LIST
               </b>
-              <div style="letter-spacing: 1px; font-size: 20px;">
-                <b>Institute of Science and Technology</b>
-              </div>
-              <div>${campusAddress}</div>
-              <div style="margin-top: 30px;">
-                <b style="font-size: 20px; letter-spacing: 1px;">
-                  STUDENT LIST
-                </b>
-              </div>
             </div>
           </div>
-        
-          <!-- Table -->
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Student Number</th>
-                <th>Name</th>
-                <th>Program Code</th>
-                <th>Year Level</th>
-                <th>Semester</th>
-                <th>Remarks</th>
-                <th>Date Enrolled</th>
-                <th>Student Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${filteredStudents.map((student, index) => {
-      const program = curriculumOptions.find(
-        item => String(item.program_id) === String(student.program_id)
-      );
-      return `
-                  <tr>
-                    <td style="text-align: center;">${index + 1}</td>
-                    <td style="text-align: center;">${student.student_number ?? "N/A"}</td>
-                    <td class="name">${student.last_name}, ${student.first_name} ${student.middle_name ?? ""} ${student.extension ?? ""}</td>
-                    <td style="text-align: center; min-width: 80px;">${program?.program_code ?? "N/A"}</td>
-                    <td class="year-level">${student.year_level_description ?? "N/A"}</td>
-                    <td class="semester">${semesters.find(s => String(s.semester_id) === String(student.semester_id))?.semester_description ?? "N/A"}</td>
-                    <td class="remarks" style="text-align: center;">${remarksMap[student.en_remarks] ?? "N/A"}</td>
-                    <td>${student.created_at ? new Date(student.created_at).toLocaleDateString("en-PH") : "N/A"}</td>
-                    <td class="status" style="text-align: center;">${Number(student.status) === 1 ? "Regular" : "Irregular"}</td>
-                  </tr>
-                `;
-    }).join("")}
-            </tbody>
-          </table>
-          
         </div>
-      </body>
-    </html>
-  `);
-    newWin.document.close();
-  };
+
+        <!-- Table -->
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Number</th>
+              <th>Name</th>
+              <th>Program Code</th>
+              <th>Year Level</th>
+              <th>Semester</th>
+              <th>Remarks</th>
+              <th>Date Enrolled</th>
+              <th>Student Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredStudents.map((student, index) => {
+              const program = curriculumOptions.find(
+                item => String(item.program_id) === String(student.program_id)
+              );
+              return `
+                <tr>
+                  <td style="text-align: center;">${index + 1}</td>
+                  <td style="text-align: center;">${student.student_number ?? "N/A"}</td>
+                  <td class="name">${student.last_name}, ${student.first_name} ${student.middle_name ?? ""} ${student.extension ?? ""}</td>
+                  <td style="text-align: center; min-width: 80px;">${program?.program_code ?? "N/A"}</td>
+                  <td class="year-level">${student.year_level_description ?? "N/A"}</td>
+                  <td class="semester">${semesters.find(s => String(s.semester_id) === String(student.semester_id))?.semester_description ?? "N/A"}</td>
+                  <td class="remarks" style="text-align: center;">${remarksMap[student.en_remarks] ?? "N/A"}</td>
+                  <td>${student.created_at ? new Date(student.created_at).toLocaleDateString("en-PH") : "N/A"}</td>
+                  <td class="status" style="text-align: center;">${Number(student.status) === 1 ? "Regular" : "Irregular"}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+        
+      </div>
+    </body>
+  </html>
+`);
+  newWin.document.close();
+};
 
   // 🔒 Disable right-click
   document.addEventListener('contextmenu', (e) => e.preventDefault());
